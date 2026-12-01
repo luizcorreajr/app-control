@@ -2,8 +2,20 @@
 <html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Lista de Mercado</title>
+
+  <!-- Meta Tags PWA para abrir em Tela Cheia (sem barra de endereço no celular) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lista de Mercado" />
+  <meta name="application-name" content="Lista de Mercado" />
+  <meta name="theme-color" content="#121417" id="meta-theme-color" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" />
+  <link id="favicon-icon" rel="icon" type="image/png" />
+  <link id="pwa-manifest" rel="manifest" />
+
   <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +49,6 @@
     }
   </script>
   <style>
-    /* Ajustes sutis de barra de rolagem e transições */
     * {
       transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
     }
@@ -70,84 +81,68 @@
 <body class="bg-light-bg text-slate-800 dark:bg-dark-bg dark:text-slate-100 min-h-screen flex flex-col selection:bg-blue-500/20">
 
   <!-- Cabeçalho Minimalista -->
-  <header class="sticky top-0 z-30 bg-light-surface/85 dark:bg-dark-surface/85 backdrop-blur-md border-b border-light-border dark:border-dark-border">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <!-- Ícone minimalista com acento azul e detalhe amarelo -->
-        <div class="relative w-9 h-9 rounded-xl bg-blue-600/10 dark:bg-blue-500/15 flex items-center justify-center text-blue-600 dark:text-blue-400">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <header class="sticky top-0 z-30 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-border dark:border-dark-border pt-[env(safe-area-inset-top)]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Logotipo Oficial + Título -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#3B82F6] flex items-center justify-center text-white shrink-0 shadow-xs shadow-blue-500/25">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
             <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
           </svg>
-          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-light-surface dark:ring-dark-surface"></span>
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none">Lista de Mercado</h1>
-          <p id="header-summary" class="text-xs text-slate-500 dark:text-slate-400 mt-1">0 itens na lista</p>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none truncate">Lista de Mercado</h1>
+          <p id="header-summary" class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">0 itens</p>
         </div>
       </div>
 
-      <!-- Ações do Topo: Modo Claro/Escuro e Prévia WhatsApp -->
-      <div class="flex items-center gap-2">
-        <button id="btn-preview-modal" type="button" title="Visualizar texto do WhatsApp"
-          class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-light-elevated dark:hover:bg-dark-elevated border border-transparent hover:border-light-border dark:hover:border-dark-border flex items-center gap-1.5 text-xs font-medium">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+      <!-- Ações do Topo: Importar Lista, Modo Claro/Escuro e Único Botão WhatsApp -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Botão Importar Lista -->
+        <button id="btn-open-import" type="button" title="Importar lista recebida no WhatsApp"
+          class="h-9 px-2.5 sm:px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#3B82F6] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          <span class="hidden sm:inline">Prévia</span>
+          <span>Importar</span>
         </button>
 
-        <button id="btn-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro"
-          class="p-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated text-slate-700 dark:text-slate-200 hover:ring-2 hover:ring-blue-500/40">
-          <!-- Ícone Sol (visível no modo escuro) -->
-          <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Botão Tema Claro/Escuro -->
+        <button id="btn-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" title="Alternar tema"
+          class="w-9 h-9 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-200 hover:ring-2 hover:ring-blue-500/40 flex items-center justify-center">
+          <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden dark:block text-[#FACC15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-      <!-- Ações do Topo: WhatsApp, Prévia e Modo Claro/Escuro -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="btn-whatsapp" type="button" title="Compartilhar no WhatsApp"
-          class="h-9 px-3 sm:px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm shadow-emerald-600/25">
-          <!-- Ícone WhatsApp SVG -->
+          </svg>
+          <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 block dark:hidden text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <!-- Único Botão Principal do WhatsApp -->
+        <button id="btn-whatsapp" type="button" title="Enviar lista formatada no WhatsApp"
+          class="h-9 px-3 sm:px-3.5 rounded-xl bg-[#22C55E] hover:bg-emerald-600 active:scale-[0.98] text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm shadow-emerald-600/25">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
           </svg>
           <span>WhatsApp</span>
         </button>
-
-        <button id="btn-preview-modal" type="button" title="Visualizar ou copiar texto do WhatsApp"
-          class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-light-elevated dark:hover:bg-dark-elevated border border-light-border dark:border-dark-border flex items-center gap-1.5 text-xs font-medium">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
-          </svg>
-          <span class="hidden sm:inline">Prévia</span>
-        </button>
-
-        <button id="btn-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro"
-          class="p-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated text-slate-700 dark:text-slate-200 hover:ring-2 hover:ring-blue-500/40">
-          <!-- Ícone Sol (visível no modo escuro) -->
-          <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-          </svg>
-          <!-- Ícone Lua (visível no modo claro) -->
-          <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 block dark:hidden text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-          </svg>
-        </button>
       </div>
     </div>
   </header>
 
-  <!-- Conteúdo Principal (com padding inferior extra para a barra fixa de adição) -->
+  <!-- Conteúdo Principal -->
   <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-4 pb-44 sm:pb-40">
 
     <!-- Barra de Controle / Limpeza Rápida -->
-    <div id="controls-bar" class="mb-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div id="controls-bar" class="hidden mb-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-slate-600 dark:text-slate-300">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span class="w-2 h-2 rounded-full bg-[#FACC15]"></span>
           <span id="pending-count">0 pendentes</span>
         </span>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-slate-600 dark:text-slate-300">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="w-2 h-2 rounded-full bg-[#22C55E]"></span>
           <span id="completed-count">0 pegos</span>
         </span>
       </div>
@@ -162,7 +157,7 @@
       </div>
     </div>
 
-    <!-- Barra de Confirmação Inline Discreta (substitui confirm()) -->
+    <!-- Barra de Confirmação Inline Discreta -->
     <div id="inline-confirm" class="hidden mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3 text-xs">
       <span id="inline-confirm-text" class="text-slate-700 dark:text-slate-200 font-medium">Deseja mesmo limpar a lista?</span>
       <div class="flex items-center gap-2 shrink-0">
@@ -177,28 +172,31 @@
     </div>
 
     <!-- Estado Vazio -->
-    <div id="empty-state" class="hidden text-center py-14 px-4 bg-light-surface dark:bg-dark-surface border border-dashed border-light-border dark:border-dark-border rounded-2xl mt-2">
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-light-elevated dark:bg-dark-elevated flex items-center justify-center text-slate-400 mb-3">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+    <div id="empty-state" class="text-center py-14 px-4 bg-light-surface dark:bg-dark-surface border border-dashed border-light-border dark:border-dark-border rounded-2xl mt-2">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-[#3B82F6]/10 flex items-center justify-center text-[#3B82F6] mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+          <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
         </svg>
       </div>
       <h2 class="text-sm font-semibold text-slate-700 dark:text-slate-200">Sua lista está vazia</h2>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">Adicione itens na barra abaixo e eles aparecerão organizados automaticamente por tópico.</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto leading-relaxed">
+        Escreva um item na barra abaixo ou toque em <strong class="text-slate-700 dark:text-slate-300">Importar</strong> para colar uma lista recebida no WhatsApp.
+      </p>
     </div>
 
   </main>
 
-  <!-- Barra Fixa Inferior de Adição de Itens (para digitação ergonômica com uma mão) -->
-  <footer class="fixed bottom-0 inset-x-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md border-t border-light-border dark:border-dark-border shadow-[0_-4px_20px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_20px_-4px_rgba(0,0,0,0.4)]">
+  <!-- Barra Fixa Inferior de Adição de Itens -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md border-t border-light-border dark:border-dark-border pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_20px_-4px_rgba(0,0,0,0.4)]">
     <div class="max-w-3xl mx-auto px-3 sm:px-6 pt-2.5 pb-3">
       <form id="add-item-form" class="space-y-2.5">
-        <!-- Seletor de Tópicos (Chips deslizáveis no mobile, wrap no desktop) -->
+        <!-- Seletor de Tópicos -->
         <div class="flex items-center justify-between gap-2">
           <div id="category-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1" role="radiogroup" aria-label="Escolha o tópico do item">
             <!-- Chips renderizados via JS -->
           </div>
-          <span id="auto-detect-hint" class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-600 dark:text-amber-400 shrink-0 hidden">Auto</span>
+          <span id="auto-detect-hint" class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-600 dark:text-[#FACC15] shrink-0 hidden">Auto</span>
         </div>
 
         <!-- Campos de Entrada e Botão Adicionar -->
@@ -209,19 +207,19 @@
             placeholder="Novo item (ex: Arroz, Banana...)"
             autocomplete="off"
             required
-            class="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-blue-500 focus:bg-light-surface dark:focus:bg-dark-surface text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
+            class="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] focus:bg-light-surface dark:focus:bg-dark-surface text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
           />
           <input
             id="input-item-qty"
             type="text"
             placeholder="Qtd"
             autocomplete="off"
-            class="w-20 sm:w-24 h-11 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-blue-500 focus:bg-light-surface dark:focus:bg-dark-surface text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none shrink-0"
+            class="w-20 sm:w-24 h-11 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] focus:bg-light-surface dark:focus:bg-dark-surface text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none shrink-0"
           />
           <button
             type="submit"
             aria-label="Adicionar item"
-            class="h-11 px-4 sm:px-5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-semibold text-sm flex items-center justify-center gap-1.5 shrink-0 shadow-sm shadow-blue-600/25">
+            class="h-11 px-4 sm:px-5 rounded-xl bg-[#3B82F6] hover:bg-blue-600 active:scale-[0.98] text-white font-semibold text-sm flex items-center justify-center gap-1.5 shrink-0 shadow-sm shadow-blue-600/25">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
@@ -232,106 +230,210 @@
     </div>
   </footer>
 
-  <!-- Modal de Pré-visualização / Copiar / Enviar WhatsApp -->
-  <div id="modal-preview" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+  <!-- Modal: Importar Lista do WhatsApp -->
+  <div id="modal-import" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl max-w-md w-full p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-light-border dark:border-dark-border">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          <h3 class="text-sm font-bold">Exportar Lista (WhatsApp)</h3>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FACC15]"></span>
+          <h3 class="text-sm font-bold">Importar Lista do WhatsApp</h3>
         </div>
-        <button id="btn-close-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+        <button id="btn-close-import" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <div class="mt-3">
-        <div class="flex items-center justify-between mb-2">
-          <p class="text-xs text-slate-500 dark:text-slate-400">Prévia formatada:</p>
-          <label class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer select-none">
-            <input id="chk-include-completed" type="checkbox" class="w-3.5 h-3.5 rounded accent-emerald-600 cursor-pointer" />
-            <span>Incluir itens pegos</span>
-          </label>
-        </div>
-        <pre id="whatsapp-preview-box" class="p-3.5 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs font-mono whitespace-pre-wrap leading-relaxed max-h-64 overflow-y-auto text-slate-800 dark:text-slate-200"></pre>
+
+      <div class="mt-3 space-y-2.5">
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          Cole abaixo a mensagem recebida no WhatsApp. Os itens serão organizados automaticamente nos tópicos sem apagar o que você já tem na lista.
+        </p>
+
+        <textarea
+          id="import-textarea"
+          rows="7"
+          placeholder="*Lista de Mercado*&#10;&#10;*Comida*&#10;  • Arroz (5 kg)&#10;  • Feijão&#10;&#10;*Hortifruti*&#10;  • Banana"
+          class="w-full p-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-xs font-mono leading-relaxed placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none resize-none"
+        ></textarea>
       </div>
-      <div class="mt-4 flex items-center justify-end gap-2">
-        <button id="btn-copy-text" type="button" class="px-3.5 py-2 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs font-medium hover:bg-slate-200/70 dark:hover:bg-dark-border flex items-center gap-1.5">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-paste-clipboard" type="button"
+          class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border hover:bg-slate-200/70 dark:hover:bg-dark-border text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-[#FACC15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
           </svg>
-          <span>Copiar Texto</span>
+          <span>Colar texto</span>
         </button>
-        <button id="btn-modal-send" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5">
-          <span>Enviar no WhatsApp</span>
+
+        <button id="btn-confirm-import" type="button"
+          class="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 active:scale-[0.98] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-blue-600/25">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>Adicionar à Lista</span>
         </button>
       </div>
     </div>
   </div>
 
   <!-- Toast de Notificação -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200">
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 w-max max-w-[90vw]">
     <div class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-dark-elevated text-white text-xs font-medium shadow-lg border border-slate-700/60 flex items-center gap-2">
-      <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-dot" class="w-2 h-2 rounded-full bg-[#22C55E] shrink-0"></span>
       <span id="toast-message">Mensagem</span>
     </div>
   </div>
 
   <script>
     (function () {
-      // Definição exata das categorias solicitadas
+      // 1. Geração de Logo Oficial em PNG (512x512 e 180x180) para Tela Inicial (iOS e Android) e Manifesto PWA
+      function generateAppLogoPNG(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Fundo quadrado azul arredondado (#3B82F6)
+        const radius = size * 0.22;
+        ctx.fillStyle = '#3B82F6';
+        ctx.beginPath();
+        ctx.moveTo(radius, 0);
+        ctx.lineTo(size - radius, 0);
+        ctx.quadraticCurveTo(size, 0, size, radius);
+        ctx.lineTo(size, size - radius);
+        ctx.quadraticCurveTo(size, size, size - radius, size);
+        ctx.lineTo(radius, size);
+        ctx.quadraticCurveTo(0, size, 0, size - radius);
+        ctx.lineTo(0, radius);
+        ctx.quadraticCurveTo(0, 0, radius, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Desenho do carrinho branco centralizado (escala baseada em viewBox 24x24)
+        const scale = (size * 0.56) / 24;
+        const offsetX = (size - 24 * scale) / 2;
+        const offsetY = (size - 24 * scale) / 2;
+
+        ctx.save();
+        ctx.translate(offsetX, offsetY);
+        ctx.scale(scale, scale);
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Rodas do carrinho
+        ctx.beginPath();
+        ctx.arc(8, 21, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(19, 21, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Corpo e alça do carrinho
+        ctx.beginPath();
+        ctx.moveTo(2.05, 2.05);
+        ctx.lineTo(4.05, 2.05);
+        ctx.lineTo(6.71, 14.47);
+        ctx.arcTo(7.1, 16.05, 8.71, 16.05, 2);
+        ctx.lineTo(18.49, 16.05);
+        ctx.arcTo(20.1, 16.05, 20.44, 14.48, 2);
+        ctx.lineTo(22.09, 7.05);
+        ctx.lineTo(5.12, 7.05);
+        ctx.stroke();
+
+        ctx.restore();
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function setupPWAManifestAndIcons() {
+        try {
+          const icon512 = generateAppLogoPNG(512);
+          const icon180 = generateAppLogoPNG(180);
+
+          const appleIconEl = document.getElementById('apple-touch-icon');
+          if (appleIconEl) appleIconEl.setAttribute('href', icon180);
+
+          const faviconEl = document.getElementById('favicon-icon');
+          if (faviconEl) faviconEl.setAttribute('href', icon180);
+
+          const manifest = {
+            name: 'Lista de Mercado',
+            short_name: 'Mercado',
+            description: 'Lista de mercado minimalista organizada por tópicos',
+            start_url: window.location.href,
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#121417',
+            theme_color: '#121417',
+            icons: [
+              { src: icon180, sizes: '180x180', type: 'image/png', purpose: 'any' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+
+          const stringManifest = JSON.stringify(manifest);
+          const blob = new Blob([stringManifest], { type: 'application/manifest+json' });
+          const manifestURL = URL.createObjectURL(blob);
+          const linkEl = document.getElementById('pwa-manifest');
+          if (linkEl) linkEl.setAttribute('href', manifestURL);
+        } catch (e) {
+          console.warn('Erro ao configurar ícones PWA:', e);
+        }
+      }
+
+      // Definição dos Tópicos
       const CATEGORIES = [
         {
           id: 'Comida',
           label: 'Comida',
+          aliases: ['comida', 'comidas', 'alimentos', 'mercearia'],
           subtitle: 'Mercearia, grãos, carnes e lanches',
           keywords: ['arroz', 'feijão', 'feijao', 'macarrão', 'macarrao', 'carne', 'frango', 'ovo', 'ovos', 'pão', 'pao', 'queijo', 'presunto', 'leite', 'manteiga', 'óleo', 'oleo', 'azeite', 'açúcar', 'acucar', 'sal', 'farinha', 'biscoito', 'bolacha', 'molho', 'café', 'cafe']
         },
         {
           id: 'Bebidas',
           label: 'Bebidas',
+          aliases: ['bebida', 'bebidas'],
           subtitle: 'Água, sucos, refrigerantes e afins',
           keywords: ['água', 'agua', 'suco', 'refrigerante', 'coca', 'guaraná', 'guarana', 'cerveja', 'vinho', 'energético', 'energetico', 'chá', 'cha', 'isotônico', 'isotonico', 'achocolatado']
         },
         {
           id: 'Hortifruti',
           label: 'Hortifruti',
+          aliases: ['hortifruti', 'frutas', 'legumes', 'verduras', 'frutas/legumes/verduras', 'feira'],
           subtitle: 'Frutas, legumes e verduras',
           keywords: ['banana', 'maçã', 'maca', 'laranja', 'uva', 'mamão', 'mamao', 'melancia', 'limão', 'limao', 'tomate', 'cebola', 'alho', 'batata', 'cenoura', 'alface', 'couve', 'brócolis', 'brocolis', 'abobrinha', 'pepino', 'pimentão', 'pimentao', 'cheiro verde', 'coentro', 'salsa']
         },
         {
           id: 'Higiene',
           label: 'Higiene',
+          aliases: ['higiene', 'higiene pessoal', 'banho'],
           subtitle: 'Cuidados pessoais e banho',
           keywords: ['sabonete', 'shampoo', 'xampu', 'condicionador', 'creme dental', 'pasta de dente', 'escova de dente', 'desodorante', 'papel higiênico', 'papel higienico', 'absorvente', 'fio dental', 'algodão', 'algodao', 'cotonete', 'barbear']
         },
         {
           id: 'Limpeza',
           label: 'Limpeza',
+          aliases: ['limpeza', 'casa', 'lavanderia'],
           subtitle: 'Casa, lavanderia e cozinha',
           keywords: ['detergente', 'sabão em pó', 'sabao em po', 'amaciante', 'água sanitária', 'agua sanitaria', 'desinfetante', 'esponja', 'bucha', 'saco de lixo', 'papel toalha', 'limpa vidro', 'multiuso', 'pano', 'vassoura', 'álcool', 'alcool']
         },
         {
           id: 'Infantil',
           label: 'Infantil',
+          aliases: ['infantil', 'bebe', 'bebê', 'crianca', 'criança'],
           subtitle: 'Bebês e crianças',
           keywords: ['fralda', 'lenço umedecido', 'lenco umedecido', 'pomada', 'papinha', 'mamadeira', 'chupeta', 'fórmula', 'formula', 'talco', 'sabonete infantil', 'shampoo infantil']
         }
       ];
 
-      const STORAGE_KEY = 'lista_mercado_items_v1';
+      // Chave de armazenamento limpa (inicia com 0 itens)
+      const STORAGE_KEY = 'lista_mercado_items_v3';
       const THEME_KEY = 'lista_mercado_theme_v1';
-
-      // Itens iniciais de exemplo na primeira visita
-      const DEFAULT_ITEMS = [
-        { id: '1', name: 'Arroz', qty: '5 kg', category: 'Comida', completed: false },
-        { id: '2', name: 'Feijão', qty: '1 kg', category: 'Comida', completed: false },
-        { id: '3', name: 'Suco de Laranja', qty: '2 L', category: 'Bebidas', completed: false },
-        { id: '4', name: 'Banana', qty: '1 dúzia', category: 'Hortifruti', completed: false },
-        { id: '5', name: 'Tomate', qty: '500 g', category: 'Hortifruti', completed: false },
-        { id: '6', name: 'Sabonete', qty: '4 un', category: 'Higiene', completed: false },
-        { id: '7', name: 'Detergente', qty: '2 un', category: 'Limpeza', completed: false },
-        { id: '8', name: 'Fralda', qty: '1 pct', category: 'Infantil', completed: false }
-      ];
 
       let items = [];
       let selectedCategory = 'Comida';
@@ -356,43 +458,49 @@
       const inlineConfirmText = document.getElementById('inline-confirm-text');
       const btnConfirmYes = document.getElementById('btn-confirm-yes');
       const btnConfirmCancel = document.getElementById('btn-confirm-cancel');
-      const chkIncludeCompleted = document.getElementById('chk-include-completed');
       const btnWhatsapp = document.getElementById('btn-whatsapp');
-      const btnCopyText = document.getElementById('btn-copy-text');
       const btnThemeToggle = document.getElementById('btn-theme-toggle');
-      const btnPreviewModal = document.getElementById('btn-preview-modal');
-      const modalPreview = document.getElementById('modal-preview');
-      const btnCloseModal = document.getElementById('btn-close-modal');
-      const whatsappPreviewBox = document.getElementById('whatsapp-preview-box');
-      const btnModalSend = document.getElementById('btn-modal-send');
+      const metaThemeColor = document.getElementById('meta-theme-color');
+
+      // Elementos do Modal de Importação
+      const btnOpenImport = document.getElementById('btn-open-import');
+      const modalImport = document.getElementById('modal-import');
+      const btnCloseImport = document.getElementById('btn-close-import');
+      const importTextarea = document.getElementById('import-textarea');
+      const btnPasteClipboard = document.getElementById('btn-paste-clipboard');
+      const btnConfirmImport = document.getElementById('btn-confirm-import');
 
       // Inicialização de Tema
+      function applyThemeColorMeta(isDark) {
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute('content', isDark ? '#121417' : '#F8FAFC');
+        }
+      }
+
       function initTheme() {
         const savedTheme = localStorage.getItem(THEME_KEY);
-        if (savedTheme === 'light') {
-          document.documentElement.classList.remove('dark');
-        } else {
+        const isDark = savedTheme !== 'light';
+        if (isDark) {
           document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
         }
+        applyThemeColorMeta(isDark);
       }
 
       btnThemeToggle.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
         localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        applyThemeColorMeta(isDark);
       });
 
-      // Carregar e Salvar Dados
+      // Carregar e Salvar Dados (inicia vazio se não houver nada salvo)
       function loadItems() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw === null) {
-            items = [...DEFAULT_ITEMS];
-            saveItems();
-          } else {
-            items = JSON.parse(raw) || [];
-          }
+          items = raw ? (JSON.parse(raw) || []) : [];
         } catch (e) {
-          items = [...DEFAULT_ITEMS];
+          items = [];
         }
       }
 
@@ -412,9 +520,9 @@
         const toastDot = document.getElementById('toast-dot');
 
         toastMsg.textContent = message;
-        toastDot.className = 'w-2 h-2 rounded-full ' + (
-          type === 'warning' ? 'bg-amber-400' :
-          type === 'info' ? 'bg-blue-400' : 'bg-emerald-400'
+        toastDot.className = 'w-2 h-2 rounded-full shrink-0 ' + (
+          type === 'warning' ? 'bg-[#FACC15]' :
+          type === 'info' ? 'bg-[#3B82F6]' : 'bg-[#22C55E]'
         );
 
         toast.classList.remove('opacity-0', '-translate-y-2');
@@ -424,7 +532,7 @@
         toastTimeout = setTimeout(() => {
           toast.classList.remove('opacity-100', 'translate-y-0');
           toast.classList.add('opacity-0', '-translate-y-2');
-        }, 2500);
+        }, 2600);
       }
 
       // Renderizar Chips de Seleção de Categoria
@@ -437,11 +545,11 @@
           btn.setAttribute('role', 'radio');
           btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
           btn.className = isSelected
-            ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white shadow-xs flex items-center gap-1.5 shrink-0'
+            ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#3B82F6] text-white shadow-xs flex items-center gap-1.5 shrink-0'
             : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-light-elevated dark:bg-dark-elevated text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-dark-border flex items-center gap-1.5 shrink-0';
 
           btn.innerHTML = `
-            <span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-amber-300' : 'bg-slate-400 dark:bg-slate-500'}"></span>
+            <span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#FACC15]' : 'bg-slate-400 dark:bg-slate-500'}"></span>
             <span>${cat.label}</span>
           `;
 
@@ -456,9 +564,19 @@
         });
       }
 
-      // Sugestão inteligente de tópico ao digitar
+      // Sugestão inteligente de tópico por palavra-chave
+      function detectCategoryByKeyword(text) {
+        const val = text.trim().toLowerCase();
+        for (const cat of CATEGORIES) {
+          if (cat.keywords.some(kw => val.includes(kw))) {
+            return cat.id;
+          }
+        }
+        return null;
+      }
+
       inputItemName.addEventListener('input', () => {
-        const val = inputItemName.value.trim().toLowerCase();
+        const val = inputItemName.value.trim();
         if (!val) {
           userManuallySelectedCategory = false;
           autoDetectHint.classList.add('hidden');
@@ -466,17 +584,16 @@
         }
         if (userManuallySelectedCategory) return;
 
-        for (const cat of CATEGORIES) {
-          if (cat.keywords.some(kw => val.includes(kw))) {
-            if (selectedCategory !== cat.id) {
-              selectedCategory = cat.id;
-              renderCategoryChips();
-            }
-            autoDetectHint.classList.remove('hidden');
-            return;
+        const detected = detectCategoryByKeyword(val);
+        if (detected) {
+          if (selectedCategory !== detected) {
+            selectedCategory = detected;
+            renderCategoryChips();
           }
+          autoDetectHint.classList.remove('hidden');
+        } else {
+          autoDetectHint.classList.add('hidden');
         }
-        autoDetectHint.classList.add('hidden');
       });
 
       // Adicionar Novo Item
@@ -487,15 +604,13 @@
 
         if (!name) return;
 
-        const newItem = {
+        items.push({
           id: Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
           name,
           qty,
           category: selectedCategory,
           completed: false
-        };
-
-        items.push(newItem);
+        });
         saveItems();
 
         inputItemName.value = '';
@@ -541,7 +656,7 @@
         const completed = items.filter(i => i.completed).length;
         const pending = total - completed;
 
-        headerSummary.textContent = total === 1 ? '1 item na lista' : `${total} itens na lista`;
+        headerSummary.textContent = total === 1 ? '1 item' : `${total} itens`;
         pendingCountEl.textContent = pending === 1 ? '1 pendente' : `${pending} pendentes`;
         completedCountEl.textContent = completed === 1 ? '1 pego' : `${completed} pegos`;
 
@@ -558,39 +673,34 @@
           return;
         }
 
-        emptyStateEl.classList.remove('hidden');
         emptyStateEl.classList.add('hidden');
         controlsBarEl.classList.remove('hidden');
-
         categoriesContainer.innerHTML = '';
 
         CATEGORIES.forEach(cat => {
           const catItems = items.filter(i => i.category === cat.id);
           if (catItems.length === 0) return;
 
-          // Ordena pendentes primeiro, pegos por último
           const sortedItems = [...catItems].sort((a, b) => Number(a.completed) - Number(b.completed));
           const catPending = catItems.filter(i => !i.completed).length;
 
           const section = document.createElement('section');
           section.className = 'bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl overflow-hidden shadow-xs';
 
-          // Cabeçalho do Tópico
           const header = document.createElement('div');
           header.className = 'px-4 py-3 bg-light-elevated/60 dark:bg-dark-elevated/50 border-b border-light-border dark:border-dark-border flex items-center justify-between';
           header.innerHTML = `
             <div class="flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full ${catPending > 0 ? 'bg-blue-500' : 'bg-emerald-500'}"></span>
+              <span class="w-2 h-2 rounded-full ${catPending > 0 ? 'bg-[#3B82F6]' : 'bg-[#22C55E]'}"></span>
               <h2 class="text-sm font-bold tracking-tight text-slate-800 dark:text-slate-100">${cat.label}</h2>
               <span class="text-[11px] text-slate-400 dark:text-slate-500 hidden sm:inline">• ${cat.subtitle}</span>
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/15 text-amber-700 dark:text-amber-300 border border-amber-400/25">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/15 text-amber-700 dark:text-[#FACC15] border border-amber-400/25">
               ${catItems.length}
             </span>
           `;
           section.appendChild(header);
 
-          // Lista de itens do tópico
           const ul = document.createElement('ul');
           ul.className = 'divide-y divide-light-border dark:divide-dark-border';
 
@@ -598,7 +708,6 @@
             const li = document.createElement('li');
             li.className = 'animate-item px-4 py-2.5 flex items-center justify-between gap-3 group hover:bg-light-elevated/40 dark:hover:bg-dark-elevated/30';
 
-            // Lado Esquerdo: Checkbox + Nome + Quantidade
             const leftDiv = document.createElement('div');
             leftDiv.className = 'flex items-center gap-3 flex-1 min-w-0 cursor-pointer select-none';
             leftDiv.addEventListener('click', () => toggleItemCompleted(item.id));
@@ -607,8 +716,8 @@
             checkBtn.type = 'button';
             checkBtn.setAttribute('aria-label', item.completed ? 'Desmarcar item' : 'Marcar item como pego');
             checkBtn.className = item.completed
-              ? 'w-5 h-5 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0'
-              : 'w-5 h-5 rounded-lg border-2 border-slate-300 dark:border-slate-600 hover:border-blue-500 flex items-center justify-center shrink-0';
+              ? 'w-5 h-5 rounded-lg bg-[#22C55E] text-white flex items-center justify-center shrink-0'
+              : 'w-5 h-5 rounded-lg border-2 border-slate-300 dark:border-slate-600 hover:border-[#3B82F6] flex items-center justify-center shrink-0';
 
             if (item.completed) {
               checkBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
@@ -628,7 +737,7 @@
               const qtyBadge = document.createElement('span');
               qtyBadge.className = item.completed
                 ? 'text-[11px] px-1.5 py-0.5 rounded-md bg-slate-200/50 dark:bg-dark-elevated text-slate-400 dark:text-slate-500'
-                : 'text-[11px] px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium';
+                : 'text-[11px] px-1.5 py-0.5 rounded-md bg-blue-500/10 text-[#3B82F6] dark:text-blue-400 font-medium';
               qtyBadge.textContent = item.qty;
               textWrapper.appendChild(qtyBadge);
             }
@@ -636,7 +745,6 @@
             leftDiv.appendChild(checkBtn);
             leftDiv.appendChild(textWrapper);
 
-            // Lado Direito: Seletor rápido de categoria + Botão Excluir
             const rightDiv = document.createElement('div');
             rightDiv.className = 'flex items-center gap-1.5 shrink-0';
 
@@ -673,7 +781,7 @@
         });
       }
 
-      // Controles de Limpeza com Confirmação Discreta
+      // Controles de Limpeza
       function showConfirm(message, action) {
         inlineConfirmText.textContent = message;
         pendingConfirmAction = action;
@@ -709,19 +817,17 @@
         pendingConfirmAction = null;
       });
 
-      // Formatação Exata do Texto para WhatsApp
+      // 3. Exportação Direta para o WhatsApp (Título em negrito, tópicos em negrito, itens indentados com bolinhas)
       function generateWhatsAppText() {
-        const includeCompleted = chkIncludeCompleted.checked;
-        const filteredItems = includeCompleted ? items : items.filter(i => !i.completed);
+        if (items.length === 0) return '';
 
-        if (filteredItems.length === 0) {
-          return '';
-        }
+        const pendingItems = items.filter(i => !i.completed);
+        const listToExport = pendingItems.length > 0 ? pendingItems : items;
 
         const lines = ['*Lista de Mercado*'];
 
         CATEGORIES.forEach(cat => {
-          const catItems = filteredItems.filter(i => i.category === cat.id);
+          const catItems = listToExport.filter(i => i.category === cat.id);
           if (catItems.length === 0) return;
 
           lines.push('');
@@ -729,89 +835,158 @@
 
           catItems.forEach(item => {
             const qtyText = item.qty ? ` (${item.qty})` : '';
-            const doneMark = item.completed ? ' ✓' : '';
-            lines.push(`  • ${item.name}${qtyText}${doneMark}`);
+            lines.push(`  • ${item.name}${qtyText}`);
           });
         });
 
         return lines.join('\n');
       }
 
-      // Copiar Texto usando fallback seguro para iframes
-      function copyTextToClipboard(text) {
-        const textArea = document.createElement('textarea');
-        textArea.value = text;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-9999px';
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        try {
-          document.execCommand('copy');
-          showToast('Lista copiada para a área de transferência!');
-        } catch (err) {
-          showToast('Não foi possível copiar o texto', 'warning');
-        }
-        document.body.removeChild(textArea);
-      }
-
-      // Ação: Compartilhar no WhatsApp
-      function shareToWhatsApp() {
+      btnWhatsapp.addEventListener('click', () => {
         const text = generateWhatsAppText();
         if (!text) {
-          showToast('Nenhum item disponível para exportar!', 'warning');
+          showToast('Adicione itens antes de enviar no WhatsApp!', 'warning');
           return;
         }
+
         const encodedText = encodeURIComponent(text);
         const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedText}`;
         showToast('Abrindo WhatsApp...', 'success');
         window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      // 4. Importação Inteligente de Lista do WhatsApp (Mescla sem apagar)
+      function normalizeText(str) {
+        return str
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .trim();
       }
 
-      btnWhatsapp.addEventListener('click', shareToWhatsApp);
+      function matchCategoryHeader(line) {
+        const cleaned = normalizeText(line.replace(/^\*+|\*+$/g, '').replace(/:+$/, ''));
+        if (!cleaned) return null;
 
-      btnCopyText.addEventListener('click', () => {
-        const text = generateWhatsAppText();
+        for (const cat of CATEGORIES) {
+          if (cat.aliases.includes(cleaned)) {
+            return cat.id;
+          }
+        }
+        return null;
+      }
+
+      function parseAndMergeWhatsAppList(rawText) {
+        const lines = rawText.split(/\r?\n/);
+        let currentCategory = null;
+        const importedItems = [];
+
+        for (const rawLine of lines) {
+          const trimmed = rawLine.trim();
+          if (!trimmed) continue;
+
+          const cleanTitleCheck = normalizeText(trimmed.replace(/^\*+|\*+$/g, '').replace(/:+$/, ''));
+          if (cleanTitleCheck === 'lista de mercado' || cleanTitleCheck === 'lista de compras') {
+            continue;
+          }
+
+          const matchedCat = matchCategoryHeader(trimmed);
+          if (matchedCat) {
+            currentCategory = matchedCat;
+            continue;
+          }
+
+          let itemText = trimmed
+            .replace(/^[\s•\-\*·▪◦‣⁃]+/, '')
+            .replace(/\s*[✓✔☑]+$/, '')
+            .trim();
+
+          if (!itemText) continue;
+
+          let name = itemText;
+          let qty = '';
+          const qtyMatch = itemText.match(/^(.*?)\s*\(([^()]+)\)$/);
+          if (qtyMatch && qtyMatch[1].trim()) {
+            name = qtyMatch[1].trim();
+            qty = qtyMatch[2].trim();
+          }
+
+          const targetCategory = currentCategory || detectCategoryByKeyword(name) || 'Comida';
+
+          importedItems.push({
+            id: Date.now().toString(36) + Math.random().toString(36).substring(2, 7),
+            name,
+            qty,
+            category: targetCategory,
+            completed: false
+          });
+        }
+
+        return importedItems;
+      }
+
+      function openImportModal() {
+        importTextarea.value = '';
+        modalImport.classList.remove('hidden');
+        modalImport.classList.add('flex');
+        setTimeout(() => importTextarea.focus(), 50);
+      }
+
+      function closeImportModal() {
+        modalImport.classList.add('hidden');
+        modalImport.classList.remove('flex');
+      }
+
+      btnOpenImport.addEventListener('click', openImportModal);
+      btnCloseImport.addEventListener('click', closeImportModal);
+      modalImport.addEventListener('click', (e) => {
+        if (e.target === modalImport) closeImportModal();
+      });
+
+      btnPasteClipboard.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const clipText = await navigator.clipboard.readText();
+            if (clipText) {
+              importTextarea.value = clipText;
+              showToast('Texto colado!', 'info');
+              return;
+            }
+          }
+          importTextarea.focus();
+          showToast('Toque e segure na caixa acima para colar', 'warning');
+        } catch (err) {
+          importTextarea.focus();
+          showToast('Toque e segure na caixa acima para colar', 'warning');
+        }
+      });
+
+      btnConfirmImport.addEventListener('click', () => {
+        const text = importTextarea.value.trim();
         if (!text) {
-          showToast('Nenhum item disponível para copiar!', 'warning');
+          showToast('Cole uma lista antes de importar', 'warning');
           return;
         }
-        copyTextToClipboard(text);
-      });
 
-      // Modal de Pré-visualização
-      function updatePreviewBox() {
-        const text = generateWhatsAppText();
-        whatsappPreviewBox.textContent = text || 'Nenhum item selecionado para exportação.';
-      }
-
-      btnPreviewModal.addEventListener('click', () => {
-        updatePreviewBox();
-        modalPreview.classList.remove('hidden');
-        modalPreview.classList.add('flex');
-      });
-
-      chkIncludeCompleted.addEventListener('change', updatePreviewBox);
-
-      btnCloseModal.addEventListener('click', () => {
-        modalPreview.classList.add('hidden');
-        modalPreview.classList.remove('flex');
-      });
-
-      modalPreview.addEventListener('click', (e) => {
-        if (e.target === modalPreview) {
-          modalPreview.classList.add('hidden');
-          modalPreview.classList.remove('flex');
+        const newItems = parseAndMergeWhatsAppList(text);
+        if (newItems.length === 0) {
+          showToast('Não encontrei itens válidos no texto', 'warning');
+          return;
         }
+
+        items = [...items, ...newItems];
+        saveItems();
+        renderList();
+        closeImportModal();
+
+        const msg = newItems.length === 1
+          ? '1 item adicionado à sua lista!'
+          : `${newItems.length} itens adicionados à sua lista!`;
+        showToast(msg, 'success');
       });
 
-      btnModalSend.addEventListener('click', () => {
-        modalPreview.classList.add('hidden');
-        modalPreview.classList.remove('flex');
-        shareToWhatsApp();
-      });
-
-      // Inicialização
+      // Inicialização Geral
+      setupPWAManifestAndIcons();
       initTheme();
       loadItems();
       renderCategoryChips();
