@@ -137,15 +137,6 @@
               </svg>
               <span>CSV Notion</span>
             </button>
-
-            <button id="btn-open-finance-modal" type="button"
-              class="h-9 px-3 sm:px-3.5 rounded-xl bg-[#3B82F6] hover:bg-blue-600 active:scale-[0.98] text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm shadow-blue-600/25 cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-              <span>Lançar</span>
-            </button>
           </div>
 
           <!-- Botão Tema Claro/Escuro -->
@@ -286,14 +277,14 @@
             </button>
           </div>
 
-          <!-- Botão Rápido Adicionar Lançamento -->
+          <!-- Único botão + Novo lançamento da aba Finanças -->
           <button id="btn-add-entry-inline" type="button"
             class="h-9 px-3.5 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs shadow-blue-600/20 cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
-            <span>Novo lançamento</span>
+            <span>+ Novo lançamento</span>
           </button>
         </div>
 
@@ -480,15 +471,21 @@
         <!-- Tipo: Despesa ou Recebido -->
         <div>
           <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Tipo</label>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button id="btn-tipo-despesa" type="button" data-tipo="Despesa"
-              class="py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer">
+              class="flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer">
               Despesa
             </button>
             <button id="btn-tipo-recebido" type="button" data-tipo="Recebido"
-              class="py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer">
+              class="flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer">
               Recebido
             </button>
+            <label id="tithe-checkbox-wrapper" for="fin-tithe-checkbox"
+              class="hidden items-center gap-2 py-2 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer select-none shrink-0">
+              <input id="fin-tithe-checkbox" type="checkbox"
+                class="w-4 h-4 rounded accent-[#3B82F6] cursor-pointer" />
+              <span>Tithe</span>
+            </label>
           </div>
           <input type="hidden" id="fin-tipo-input" value="Despesa" />
         </div>
@@ -798,13 +795,14 @@
       const finEmptyDesc = document.getElementById('fin-empty-desc');
 
       const modalFinance = document.getElementById('modal-finance');
-      const btnOpenFinanceModal = document.getElementById('btn-open-finance-modal');
       const btnAddEntryInline = document.getElementById('btn-add-entry-inline');
       const btnCloseFinance = document.getElementById('btn-close-finance');
       const btnCancelFinance = document.getElementById('btn-cancel-finance');
       const financeForm = document.getElementById('finance-form');
       const btnTipoDespesa = document.getElementById('btn-tipo-despesa');
       const btnTipoRecebido = document.getElementById('btn-tipo-recebido');
+      const titheCheckboxWrapper = document.getElementById('tithe-checkbox-wrapper');
+      const finTitheCheckbox = document.getElementById('fin-tithe-checkbox');
       const finTipoInput = document.getElementById('fin-tipo-input');
       const finDescInput = document.getElementById('fin-desc-input');
       const finValorInput = document.getElementById('fin-valor-input');
@@ -1478,15 +1476,106 @@
         finTipoInput.value = isRecebido ? 'Recebido' : 'Despesa';
 
         const neutral = 'bg-light-elevated dark:bg-dark-elevated text-slate-700 dark:text-slate-200 border-light-border dark:border-dark-border';
-        btnTipoDespesa.className = `py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${!isRecebido ? 'bg-rose-600 text-white border-rose-600' : neutral}`;
-        btnTipoRecebido.className = `py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${isRecebido ? 'bg-[#22C55E] text-white border-[#22C55E]' : neutral}`;
+        btnTipoDespesa.className = `flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${!isRecebido ? 'bg-rose-600 text-white border-rose-600' : neutral}`;
+        btnTipoRecebido.className = `flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${isRecebido ? 'bg-[#22C55E] text-white border-[#22C55E]' : neutral}`;
+
+        // Exibe a caixa "Tithe" somente quando "Recebido" estiver selecionado
+        if (isRecebido) {
+          titheCheckboxWrapper.classList.remove('hidden');
+          titheCheckboxWrapper.classList.add('inline-flex');
+        } else {
+          titheCheckboxWrapper.classList.add('hidden');
+          titheCheckboxWrapper.classList.remove('inline-flex');
+          finTitheCheckbox.checked = false;
+        }
       }
 
       btnTipoDespesa.addEventListener('click', () => setFinanceTipo('Despesa'));
       btnTipoRecebido.addEventListener('click', () => setFinanceTipo('Recebido'));
 
+      function getLastDayOfMonthISO(ym) {
+        const match = /^(\d{4})-(\d{2})$/.exec(ym || '');
+        const base = match
+          ? new Date(Number(match[1]), Number(match[2]), 0)
+          : new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0);
+        return `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`;
+      }
+
+      // Considera concluído quando status !== 'Programado' (ex.: 'Recebido', 'Pago', 'Pago atrasado', 'Dizimar')
+      function isReceivedCompleted(entry) {
+        return entry && entry.tipo === 'Recebido' && entry.status !== 'Programado';
+      }
+
+      function computeCompletedTitheForMonth(ym) {
+        const totalCompletedReceived = finEntries
+          .filter(
+            e =>
+              e &&
+              e.tipo === 'Recebido' &&
+              e.titheEnabled === true &&
+              e.date &&
+              e.date.startsWith(ym) &&
+              isReceivedCompleted(e)
+          )
+          .reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+
+        return Math.round(totalCompletedReceived * 10) / 100;
+      }
+
+      function syncTitheForMonth(ym) {
+        if (!/^\d{4}-\d{2}$/.test(ym || '')) return null;
+        const targetTitheAmount = computeCompletedTitheForMonth(ym);
+        const lastDayISO = getLastDayOfMonthISO(ym);
+
+        // Consolida eventuais "Tithe" não pagos no mesmo mês para evitar duplicação
+        const unpaidTithes = finEntries.filter(
+          e =>
+            e &&
+            typeof e.description === 'string' &&
+            e.description.trim().toLowerCase() === 'tithe' &&
+            e.date &&
+            e.date.startsWith(ym) &&
+            e.status !== 'Pago'
+        );
+
+        let primaryTithe = unpaidTithes[0] || null;
+        if (unpaidTithes.length > 1) {
+          const extraIds = new Set(unpaidTithes.slice(1).map(t => t.id));
+          finEntries = finEntries.filter(e => !extraIds.has(e.id));
+        }
+
+        if (targetTitheAmount <= 0) {
+          // Se não há valor concluído elegível para Tithe neste mês, remove Tithe não pago zerado
+          if (primaryTithe) {
+            finEntries = finEntries.filter(e => e.id !== primaryTithe.id);
+          }
+          return { mode: 'cleared', amount: 0, entry: null };
+        }
+
+        if (primaryTithe) {
+          primaryTithe.amount = targetTitheAmount;
+          primaryTithe.date = lastDayISO;
+          primaryTithe.tipo = 'Despesa';
+          primaryTithe.description = 'Tithe';
+          return { mode: 'updated', amount: targetTitheAmount, entry: primaryTithe };
+        }
+
+        const newTithe = {
+          id: Date.now().toString(36) + Math.random().toString(36).substring(2, 7),
+          tipo: 'Despesa',
+          description: 'Tithe',
+          amount: targetTitheAmount,
+          date: lastDayISO,
+          status: 'Programado',
+          notes: ''
+        };
+        finEntries.push(newTithe);
+        return { mode: 'created', amount: targetTitheAmount, entry: newTithe };
+      }
+
       function openFinanceModal() {
         financeForm.reset();
+        finTitheCheckbox.checked = false;
         setFinanceTipo('Despesa');
         finStatusSelect.value = 'Programado';
         const today = getTodayISO();
@@ -1501,7 +1590,6 @@
         modalFinance.classList.remove('flex');
       }
 
-      btnOpenFinanceModal.addEventListener('click', openFinanceModal);
       btnAddEntryInline.addEventListener('click', openFinanceModal);
       btnCloseFinance.addEventListener('click', closeFinanceModal);
       btnCancelFinance.addEventListener('click', closeFinanceModal);
@@ -1517,6 +1605,7 @@
         const date = finDataInput.value;
         const status = FINANCE_STATUSES.includes(finStatusSelect.value) ? finStatusSelect.value : 'Programado';
         const notes = finObsInput.value.trim();
+        const titheEnabled = tipo === 'Recebido' && finTitheCheckbox.checked;
 
         if (!description) {
           showToast('Informe a descrição do lançamento', 'warning');
@@ -1531,21 +1620,40 @@
           return;
         }
 
-        finEntries.push({
+        // Cria apenas UM lançamento do tipo escolhido
+        const createdEntry = {
           id: Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
           tipo,
           description,
           amount,
           date,
           status,
-          notes
-        });
+          notes,
+          titheEnabled
+        };
+        finEntries.push(createdEntry);
+
+        let titheSync = null;
+        if (tipo === 'Recebido' && titheEnabled) {
+          titheSync = syncTitheForMonth(date.slice(0, 7));
+        }
 
         finMonth = date.slice(0, 7);
         saveFinancas();
         closeFinanceModal();
         renderFinancas();
-        showToast(`${tipo} "${description}" salvo`, 'success');
+
+        if (tipo === 'Recebido' && titheEnabled) {
+          if (status === 'Programado') {
+            showToast('Recebido salvo como Programado — Tithe será contabilizado ao concluir', 'info');
+          } else if (titheSync && titheSync.amount > 0) {
+            const tenPercent = Math.round(amount * 10) / 100;
+            const verb = titheSync.mode === 'created' ? 'Criado Tithe' : 'Atualizado Tithe';
+            showToast(`${verb}: +${formatBRL(tenPercent)} (total ${formatBRL(titheSync.amount)})`, 'success');
+          }
+        } else {
+          showToast(`${tipo} "${description}" salvo`, 'success');
+        }
       });
 
       function updateFinanceStatus(id, newStatus) {
@@ -1553,13 +1661,28 @@
         const entry = finEntries.find(e => e.id === id);
         if (!entry) return;
         entry.status = newStatus;
+
+        if (entry.tipo === 'Recebido' && entry.titheEnabled && entry.date) {
+          syncTitheForMonth(entry.date.slice(0, 7));
+        }
+
         saveFinancas();
         renderFinancas();
         showToast(`Status: ${newStatus}`, 'info');
       }
 
       function deleteFinanceEntry(id) {
+        const target = finEntries.find(e => e.id === id);
+        const affectedMonth = target && target.tipo === 'Recebido' && target.titheEnabled && target.date
+          ? target.date.slice(0, 7)
+          : null;
+
         finEntries = finEntries.filter(e => e.id !== id);
+
+        if (affectedMonth) {
+          syncTitheForMonth(affectedMonth);
+        }
+
         saveFinancas();
         renderFinancas();
         showToast('Lançamento excluído', 'warning');
