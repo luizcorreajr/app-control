@@ -151,7 +151,7 @@
   <!-- ===================================================================== -->
   <div id="app-shell" class="hidden flex-1 flex flex-col">
 
-    <!-- Cabeçalho Principal com Abas Mercado e Finanças -->
+    <!-- Cabeçalho Principal -->
     <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md border-b border-light-border dark:border-dark-border pt-[env(safe-area-inset-top)]">
       <div class="max-w-4xl mx-auto px-4 sm:px-6">
         <div class="h-15 py-2.5 flex items-center justify-between gap-2">
@@ -194,18 +194,22 @@
 
             <!-- Ações exclusivas da aba Finanças -->
             <div id="financas-header-actions" class="hidden items-center gap-1.5 sm:gap-2">
-              <button id="btn-export-csv" type="button" title="Exportar CSV compatível com Mesclar do Notion"
-                class="h-9 px-2.5 sm:px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+              <button id="btn-export-csv" type="button" title="Exportar CSV do mês"
+                class="h-9 px-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#22C55E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
-                <span>Exportar</span>
+                <span>CSV</span>
+              </button>
+              <button id="btn-export-xls" type="button" title="Exportar Excel (.xls) do mês"
+                class="h-9 px-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+                <span>Excel</span>
               </button>
             </div>
 
-            <!-- Botão Sincronizar (leitura manual sob demanda para economizar cota) -->
+            <!-- Botão Sincronizar -->
             <button id="btn-sync-cloud" type="button" aria-label="Sincronizar com a nuvem" title="Atualizar dados da nuvem"
               class="w-9 h-9 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-200 hover:ring-2 hover:ring-blue-500/40 flex items-center justify-center cursor-pointer">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -247,10 +251,10 @@
           </div>
         </div>
 
-        <!-- Barra de Abas Principais: Mercado | Finanças -->
-        <nav class="pb-2.5 pt-0.5 flex items-center gap-2" role="tablist" aria-label="Abas principais do Control App">
+        <!-- Barra de Abas Principais: Mercado | Finanças | Tarefas | Notas -->
+        <nav class="pb-2.5 pt-0.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Abas principais do Control App">
           <button id="tab-mercado" type="button" role="tab" aria-selected="true"
-            class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 border cursor-pointer">
+            class="flex-1 min-w-[82px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 border cursor-pointer shrink-0">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="8" cy="21" r="1"></circle>
               <circle cx="19" cy="21" r="1"></circle>
@@ -261,13 +265,33 @@
           </button>
 
           <button id="tab-financas" type="button" role="tab" aria-selected="false"
-            class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 border cursor-pointer">
+            class="flex-1 min-w-[82px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 border cursor-pointer shrink-0">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="12" y1="1" x2="12" y2="23"></line>
               <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
             </svg>
             <span>Finanças</span>
             <span id="badge-financas-count" class="px-1.5 py-0.5 text-[11px] rounded-full tabular-nums">0</span>
+          </button>
+
+          <button id="tab-tarefas" type="button" role="tab" aria-selected="false"
+            class="flex-1 min-w-[82px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 border cursor-pointer shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>Tarefas</span>
+            <span id="badge-tarefas-count" class="px-1.5 py-0.5 text-[11px] rounded-full tabular-nums">0</span>
+          </button>
+
+          <button id="tab-notas" type="button" role="tab" aria-selected="false"
+            class="flex-1 min-w-[76px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 border cursor-pointer shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>Notas</span>
+            <span id="badge-notas-count" class="px-1.5 py-0.5 text-[11px] rounded-full tabular-nums">0</span>
           </button>
         </nav>
       </div>
@@ -280,7 +304,6 @@
 
       <!-- SEÇÃO MERCADO -->
       <section id="view-mercado" aria-labelledby="tab-mercado">
-        <!-- Barra de Controle / Limpeza Rápida -->
         <div id="controls-bar" class="hidden mb-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-slate-600 dark:text-slate-300">
@@ -303,7 +326,6 @@
           </div>
         </div>
 
-        <!-- Barra de Confirmação Inline Discreta -->
         <div id="inline-confirm" class="hidden mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3 text-xs">
           <span id="inline-confirm-text" class="text-slate-700 dark:text-slate-200 font-medium">Deseja mesmo limpar a lista?</span>
           <div class="flex items-center gap-2 shrink-0">
@@ -312,10 +334,8 @@
           </div>
         </div>
 
-        <!-- Container dos Tópicos Separados -->
         <div id="categories-container" class="space-y-4"></div>
 
-        <!-- Estado Vazio da Lista -->
         <div id="empty-state" class="text-center py-14 px-4 bg-light-surface dark:bg-dark-surface border border-dashed border-light-border dark:border-dark-border rounded-2xl mt-2">
           <div class="w-12 h-12 mx-auto rounded-2xl bg-[#3B82F6]/10 flex items-center justify-center text-[#3B82F6] mb-3">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -333,11 +353,8 @@
 
       <!-- SEÇÃO FINANÇAS -->
       <section id="view-financas" class="hidden space-y-4" aria-labelledby="tab-financas">
-
-        <!-- Navegação de Mês e Filtro por Status -->
         <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <!-- Navegação Mês Anterior / Próximo -->
             <div class="flex items-center justify-between sm:justify-start gap-2">
               <button id="btn-prev-month" type="button" aria-label="Mês anterior"
                 class="w-9 h-9 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer">
@@ -364,7 +381,6 @@
               </button>
             </div>
 
-            <!-- Único botão + Novo lançamento da aba Finanças -->
             <button id="btn-add-entry-inline" type="button"
               class="h-9 px-3.5 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs shadow-blue-600/20 cursor-pointer">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -375,7 +391,6 @@
             </button>
           </div>
 
-          <!-- Abas de Filtro: Todos | Pendentes | Concluídos -->
           <div class="pt-2.5 border-t border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5" role="group" aria-label="Filtrar lançamentos por status">
               <button data-fin-filter="Todos" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer">Todos</button>
@@ -385,60 +400,112 @@
           </div>
         </div>
 
-        <!-- Cards de Resumo Mensal: Recebidos, Despesas, Saldo -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <!-- Recebidos -->
           <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 shadow-xs">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-emerald-600 dark:text-[#22C55E]">Recebidos</span>
               <span class="w-2 h-2 rounded-full bg-[#22C55E]"></span>
             </div>
             <div id="fin-card-recebidos-total" class="text-lg sm:text-xl font-bold mt-1.5 tabular-nums text-slate-800 dark:text-slate-100">R$ 0,00</div>
-            <p id="fin-card-recebidos-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
-              Concluído: R$ 0,00 · Previsto: R$ 0,00
-            </p>
+            <p id="fin-card-recebidos-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Concluído: R$ 0,00 · Previsto: R$ 0,00</p>
           </div>
 
-          <!-- Despesas (incluindo programado/pendente) -->
           <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 shadow-xs">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-rose-600 dark:text-rose-400">Despesas</span>
               <span class="w-2 h-2 rounded-full bg-rose-500"></span>
             </div>
             <div id="fin-card-despesas-total" class="text-lg sm:text-xl font-bold mt-1.5 tabular-nums text-slate-800 dark:text-slate-100">R$ 0,00</div>
-            <p id="fin-card-despesas-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
-              Pago: R$ 0,00 · Programado/Pend.: R$ 0,00
-            </p>
+            <p id="fin-card-despesas-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Pago: R$ 0,00 · Programado/Pend.: R$ 0,00</p>
           </div>
 
-          <!-- Saldo -->
           <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 shadow-xs">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-[#3B82F6]">Saldo</span>
               <span class="w-2 h-2 rounded-full bg-[#3B82F6]"></span>
             </div>
             <div id="fin-card-saldo-realizado" class="text-lg sm:text-xl font-bold mt-1.5 tabular-nums">R$ 0,00</div>
-            <p id="fin-card-saldo-previsto" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
-              Saldo c/ pendentes: R$ 0,00
-            </p>
+            <p id="fin-card-saldo-previsto" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Saldo c/ pendentes: R$ 0,00</p>
           </div>
         </div>
 
-        <!-- Lista de Lançamentos Financeiros -->
+        <!-- Lembretes & Contas Fixas -->
+        <div id="fin-reminders-box" class="hidden bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Lembretes & Vencimentos</h2>
+            <span id="fin-reminders-count" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-700 dark:text-[#FACC15] font-semibold tabular-nums">0</span>
+          </div>
+          <div id="fin-reminders-list" class="space-y-2"></div>
+        </div>
+
         <div id="fin-entries-list" class="space-y-2.5"></div>
 
-        <!-- Estado Vazio de Finanças -->
         <div id="fin-empty-state" class="hidden text-center py-12 px-4 bg-light-surface dark:bg-dark-surface border border-dashed border-light-border dark:border-dark-border rounded-2xl">
-          <div class="w-11 h-11 mx-auto rounded-2xl bg-[#3B82F6]/10 flex items-center justify-center text-[#3B82F6] mb-2.5">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="1" x2="12" y2="23"></line>
-              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-            </svg>
-          </div>
           <h2 class="text-sm font-semibold text-slate-700 dark:text-slate-200">Nenhum lançamento encontrado</h2>
           <p id="fin-empty-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">
             Adicione uma Despesa ou Recebido para este mês.
           </p>
+        </div>
+      </section>
+
+      <!-- SEÇÃO TAREFAS (TO-DO + ROTINA HOJE) -->
+      <section id="view-tarefas" class="hidden space-y-4" aria-labelledby="tab-tarefas">
+        <form id="task-form" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-3.5 shadow-xs flex flex-col sm:flex-row gap-2">
+          <input id="task-title-input" type="text" required autocomplete="off" placeholder="Nova tarefa ou hábito diário..."
+            class="flex-1 h-10 px-3.5 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm outline-none" />
+          <select id="task-kind-select"
+            class="h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs font-semibold outline-none cursor-pointer">
+            <option value="todo">Tarefa</option>
+            <option value="routine">Hoje (Rotina)</option>
+          </select>
+          <button type="submit"
+            class="h-10 px-4 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold cursor-pointer shrink-0">
+            Adicionar
+          </button>
+        </form>
+
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl overflow-hidden shadow-xs">
+          <div class="px-4 py-3 bg-light-elevated/60 dark:bg-dark-elevated/50 border-b border-light-border dark:border-dark-border flex items-center justify-between">
+            <h2 class="text-sm font-bold">Hoje</h2>
+            <span id="routine-counter" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/15 text-[#3B82F6] tabular-nums">0/0</span>
+          </div>
+          <ul id="routine-list" class="divide-y divide-light-border dark:divide-dark-border"></ul>
+          <div id="routine-empty" class="py-6 text-center text-xs text-slate-400">Sem itens na rotina diária.</div>
+        </div>
+
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl overflow-hidden shadow-xs">
+          <div class="px-4 py-3 bg-light-elevated/60 dark:bg-dark-elevated/50 border-b border-light-border dark:border-dark-border flex items-center justify-between">
+            <h2 class="text-sm font-bold">Tarefas</h2>
+            <button id="btn-clear-done-tasks" type="button" class="hidden text-xs font-medium text-emerald-600 dark:text-emerald-400 cursor-pointer">
+              Limpar concluídas
+            </button>
+          </div>
+          <ul id="todo-list" class="divide-y divide-light-border dark:divide-dark-border"></ul>
+          <div id="todo-empty" class="py-6 text-center text-xs text-slate-400">Nenhuma tarefa pendente.</div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO NOTAS -->
+      <section id="view-notas" class="hidden space-y-4" aria-labelledby="tab-notas">
+        <form id="note-form" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <select id="note-source-select"
+              class="h-9 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs font-semibold outline-none cursor-pointer">
+              <option value="Nota">Nota rápida</option>
+              <option value="WhatsApp">WhatsApp</option>
+            </select>
+            <button type="submit"
+              class="h-9 px-4 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold cursor-pointer">
+              Salvar nota
+            </button>
+          </div>
+          <textarea id="note-text-input" rows="4" required placeholder="Escreva uma nota ou cole uma mensagem do WhatsApp..."
+            class="w-full p-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm outline-none resize-none"></textarea>
+        </form>
+
+        <div id="notes-list" class="space-y-2.5"></div>
+        <div id="notes-empty" class="text-center py-12 px-4 bg-light-surface dark:bg-dark-surface border border-dashed border-light-border dark:border-dark-border rounded-2xl">
+          <h2 class="text-sm font-semibold text-slate-700 dark:text-slate-200">Nenhuma nota salva</h2>
         </div>
       </section>
     </main>
@@ -447,32 +514,17 @@
     <footer id="mercado-footer" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md border-t border-light-border dark:border-dark-border pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_20px_-4px_rgba(0,0,0,0.4)]">
       <div class="max-w-4xl mx-auto px-3 sm:px-6 pt-2.5 pb-3">
         <form id="add-item-form" class="space-y-2.5">
-          <!-- Seletor de Tópicos -->
           <div class="flex items-center justify-between gap-2">
             <div id="category-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1" role="radiogroup" aria-label="Escolha o tópico do item"></div>
             <span id="auto-detect-hint" class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-600 dark:text-[#FACC15] shrink-0 hidden">Auto</span>
           </div>
 
-          <!-- Campos de Entrada e Botão Adicionar -->
           <div class="flex items-center gap-2">
-            <input
-              id="input-item-name"
-              type="text"
-              placeholder="Novo item (ex: Arroz, Banana...)"
-              autocomplete="off"
-              required
-              class="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] focus:bg-light-surface dark:focus:bg-dark-surface text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
-            />
-            <input
-              id="input-item-qty"
-              type="text"
-              placeholder="Qtd"
-              autocomplete="off"
-              class="w-20 sm:w-24 h-11 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] focus:bg-light-surface dark:focus:bg-dark-surface text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none shrink-0"
-            />
-            <button
-              type="submit"
-              aria-label="Adicionar item"
+            <input id="input-item-name" type="text" placeholder="Novo item (ex: Arroz, Dipirona, Banana...)" autocomplete="off" required
+              class="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] focus:bg-light-surface dark:focus:bg-dark-surface text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none" />
+            <input id="input-item-qty" type="text" placeholder="Qtd" autocomplete="off"
+              class="w-20 sm:w-24 h-11 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] focus:bg-light-surface dark:focus:bg-dark-surface text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none shrink-0" />
+            <button type="submit" aria-label="Adicionar item"
               class="h-11 px-4 sm:px-5 rounded-xl bg-[#3B82F6] hover:bg-blue-600 active:scale-[0.98] text-white font-semibold text-sm flex items-center justify-center gap-1.5 shrink-0 shadow-sm shadow-blue-600/25 cursor-pointer">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -484,7 +536,6 @@
         </form>
       </div>
     </footer>
-
   </div>
 
   <!-- ===================================================================== -->
@@ -506,39 +557,26 @@
         <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
           Cole abaixo a mensagem recebida no WhatsApp. Os itens serão organizados automaticamente nos tópicos sem apagar o que você já tem na lista.
         </p>
-
-        <textarea
-          id="import-textarea"
-          rows="7"
-          placeholder="*Lista de Mercado*&#10;&#10;*Comida*&#10;  • Arroz (5 kg)&#10;  • Feijão&#10;&#10;*Hortifruti*&#10;  • Banana"
-          class="w-full p-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-xs font-mono leading-relaxed placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none resize-none"
-        ></textarea>
+        <textarea id="import-textarea" rows="7"
+          placeholder="*Lista de Mercado*&#10;&#10;*Comida*&#10;  • Arroz (5 kg)&#10;&#10;*Farmácia*&#10;  • Fralda G"
+          class="w-full p-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-xs font-mono leading-relaxed outline-none resize-none"></textarea>
       </div>
 
       <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
         <button id="btn-paste-clipboard" type="button"
-          class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border hover:bg-slate-200/70 dark:hover:bg-dark-border text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-[#FACC15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
-            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-          </svg>
+          class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer">
           <span>Colar texto</span>
         </button>
-
         <button id="btn-confirm-import" type="button"
-          class="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 active:scale-[0.98] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-blue-600/25 cursor-pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-          <span>Adicionar à Lista</span>
+          class="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold cursor-pointer">
+          Adicionar à Lista
         </button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: NOVO LANÇAMENTO FINANCEIRO (FINANÇAS)                          -->
+  <!-- MODAL: NOVO LANÇAMENTO FINANCEIRO                                     -->
   <!-- ===================================================================== -->
   <div id="modal-finance" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl max-w-md w-full p-5 shadow-xl">
@@ -553,43 +591,27 @@
       </div>
 
       <form id="finance-form" class="mt-3.5 space-y-3">
-        <!-- Tipo: Despesa ou Recebido -->
         <div>
           <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Tipo</label>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-tipo-despesa" type="button" data-tipo="Despesa"
-              class="flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer">
-              Despesa
-            </button>
-            <button id="btn-tipo-recebido" type="button" data-tipo="Recebido"
-              class="flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer">
-              Recebido
-            </button>
-            <label id="tithe-checkbox-wrapper" for="fin-tithe-checkbox"
-              class="hidden items-center gap-2 py-2 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer select-none shrink-0">
-              <input id="fin-tithe-checkbox" type="checkbox"
-                class="w-4 h-4 rounded accent-[#3B82F6] cursor-pointer" />
-              <span>Tithe</span>
-            </label>
+          <div class="flex items-center gap-2">
+            <button id="btn-tipo-despesa" type="button" data-tipo="Despesa" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer">Despesa</button>
+            <button id="btn-tipo-recebido" type="button" data-tipo="Recebido" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer">Recebido</button>
           </div>
           <input type="hidden" id="fin-tipo-input" value="Despesa" />
         </div>
 
-        <!-- Descrição -->
         <div>
           <label for="fin-desc-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Descrição</label>
           <input id="fin-desc-input" type="text" required placeholder="Ex: Aluguel, Salário, Energia..."
             class="w-full h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm outline-none" />
         </div>
 
-        <!-- Valor e Data -->
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label for="fin-valor-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Valor (R$)</label>
             <input id="fin-valor-input" type="text" inputmode="decimal" required placeholder="0,00"
               class="w-full h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm tabular-nums outline-none" />
           </div>
-
           <div>
             <label for="fin-data-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Data</label>
             <input id="fin-data-input" type="date" required
@@ -597,7 +619,6 @@
           </div>
         </div>
 
-        <!-- Status -->
         <div>
           <label for="fin-status-select" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Status</label>
           <select id="fin-status-select"
@@ -608,32 +629,29 @@
             <option value="Pago">Pago</option>
             <option value="Recebido">Recebido</option>
             <option value="Pago atrasado">Pago atrasado</option>
-            <option value="Dizimar">Dizimar</option>
           </select>
         </div>
 
-        <!-- Observação -->
+        <label for="fin-include-checkbox" class="flex items-center gap-2.5 py-2 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs font-medium cursor-pointer select-none">
+          <input id="fin-include-checkbox" type="checkbox" checked class="w-4 h-4 rounded accent-[#3B82F6] cursor-pointer" />
+          <span>Incluir na lista de lançamentos (desmarque para deixar só como lembrete)</span>
+        </label>
+
         <div>
           <label for="fin-obs-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Observação</label>
           <textarea id="fin-obs-input" rows="2" placeholder="Opcional (ex: parcela 2/6, PIX...)"
-            class="w-full p-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-xs outline-none resize-none"></textarea>
+            class="w-full p-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs outline-none resize-none"></textarea>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2">
-          <button id="btn-cancel-finance" type="button"
-            class="px-3.5 py-2 rounded-xl bg-light-elevated dark:bg-dark-elevated text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
-            Cancelar
-          </button>
-          <button type="submit"
-            class="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold shadow-xs shadow-blue-600/25 cursor-pointer">
-            Salvar lançamento
-          </button>
+          <button id="btn-cancel-finance" type="button" class="px-3.5 py-2 rounded-xl bg-light-elevated dark:bg-dark-elevated text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold cursor-pointer">Salvar lançamento</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast de Notificação -->
+  <!-- Toast -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 w-max max-w-[90vw]">
     <div class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-dark-elevated text-white text-xs font-medium shadow-lg border border-slate-700/60 flex items-center gap-2">
       <span id="toast-dot" class="w-2 h-2 rounded-full bg-[#22C55E] shrink-0"></span>
@@ -657,9 +675,6 @@
       enableIndexedDbPersistence
     } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-    /* ===================================================================
-     * CONFIGURAÇÃO FIREBASE & TRAVA DE CONTA ÚNICA
-     * =================================================================== */
     const firebaseConfig = {
       apiKey: "AIzaSyDsKMF01mjl03LHuS1RTFg14u17DL5o3XM",
       authDomain: "control-app-1078e.firebaseapp.com",
@@ -668,8 +683,6 @@
       messagingSenderId: "1048579693406",
       appId: "1:1048579693406:web:4671d50319d3d368f74dcf"
     };
-
-    // Opcional: preencha com o seu e-mail exato (ex: 'voce@email.com') para travar no cliente também
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -681,15 +694,11 @@
       }
     });
 
-    /* ===================================================================
-     * 1. LOGO OFICIAL PNG & MANIFESTO PWA DINÂMICO PARA CONTROL APP
-     * =================================================================== */
     function generateAppLogoPNG(size) {
       const canvas = document.createElement('canvas');
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext('2d');
-
       const radius = size * 0.22;
       ctx.fillStyle = '#3B82F6';
       ctx.beginPath();
@@ -708,33 +717,21 @@
       const scale = (size * 0.56) / 24;
       const offsetX = (size - 24 * scale) / 2;
       const offsetY = (size - 24 * scale) / 2;
-
       ctx.save();
       ctx.translate(offsetX, offsetY);
       ctx.scale(scale, scale);
       ctx.strokeStyle = '#FFFFFF';
-      ctx.fillStyle = '#FFFFFF';
       ctx.lineWidth = 2.2;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-
       ctx.beginPath();
-      ctx.moveTo(9, 11);
-      ctx.lineTo(12, 14);
-      ctx.lineTo(22, 4);
+      ctx.moveTo(9, 11); ctx.lineTo(12, 14); ctx.lineTo(22, 4);
       ctx.stroke();
-
       ctx.beginPath();
-      ctx.moveTo(21, 12);
-      ctx.lineTo(21, 19);
-      ctx.arcTo(21, 21, 19, 21, 2);
-      ctx.lineTo(5, 21);
-      ctx.arcTo(3, 21, 3, 19, 2);
-      ctx.lineTo(3, 5);
-      ctx.arcTo(3, 3, 5, 3, 2);
-      ctx.lineTo(16, 3);
+      ctx.moveTo(21, 12); ctx.lineTo(21, 19); ctx.arcTo(21, 21, 19, 21, 2);
+      ctx.lineTo(5, 21); ctx.arcTo(3, 21, 3, 19, 2);
+      ctx.lineTo(3, 5); ctx.arcTo(3, 3, 5, 3, 2); ctx.lineTo(16, 3);
       ctx.stroke();
-
       ctx.restore();
       return canvas.toDataURL('image/png');
     }
@@ -743,40 +740,35 @@
       try {
         const icon512 = generateAppLogoPNG(512);
         const icon180 = generateAppLogoPNG(180);
-
-        const appleIconEl = document.getElementById('apple-touch-icon');
-        if (appleIconEl) appleIconEl.setAttribute('href', icon180);
-
-        const faviconEl = document.getElementById('favicon-icon');
-        if (faviconEl) faviconEl.setAttribute('href', icon180);
+        document.getElementById('apple-touch-icon')?.setAttribute('href', icon180);
+        document.getElementById('favicon-icon')?.setAttribute('href', icon180);
 
         const manifest = {
           name: 'Control App',
           short_name: 'Control App',
-          description: 'Lista de mercado e controle de finanças pessoais',
+          description: 'Lista de mercado, finanças, tarefas e notas',
           start_url: window.location.href,
           display: 'standalone',
           orientation: 'portrait',
           background_color: '#121417',
           theme_color: '#121417',
+          share_target: {
+            action: './',
+            method: 'GET',
+            params: { title: 'title', text: 'text', url: 'url' }
+          },
           icons: [
             { src: icon180, sizes: '180x180', type: 'image/png', purpose: 'any' },
             { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
           ]
         };
-
         const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestURL = URL.createObjectURL(blob);
-        const linkEl = document.getElementById('pwa-manifest');
-        if (linkEl) linkEl.setAttribute('href', manifestURL);
+        document.getElementById('pwa-manifest')?.setAttribute('href', URL.createObjectURL(blob));
       } catch (err) {
         console.warn('Erro ao configurar ícones PWA:', err);
       }
     }
 
-    /* ===================================================================
-     * 2. CONSTANTES, CHAVES E ESTADO
-     * =================================================================== */
     const CATEGORIES = [
       {
         id: 'Comida',
@@ -800,11 +792,18 @@
         keywords: ['banana', 'maçã', 'maca', 'laranja', 'uva', 'mamão', 'mamao', 'melancia', 'limão', 'limao', 'tomate', 'cebola', 'alho', 'batata', 'cenoura', 'alface', 'couve', 'brócolis', 'brocolis', 'abobrinha', 'pepino', 'pimentão', 'pimentao', 'cheiro verde', 'coentro', 'salsa']
       },
       {
+        id: 'Farmácia',
+        label: 'Farmácia',
+        aliases: ['farmacia', 'farmácia', 'drogaria', 'remedios', 'remédios', 'medicamentos'],
+        subtitle: 'Remédios, fraldas e cuidados',
+        keywords: ['fralda', 'fraldas', 'remédio', 'remedio', 'remédios', 'remedios', 'medicamento', 'analgésico', 'analgesico', 'dipirona', 'paracetamol', 'ibuprofeno', 'antialérgico', 'antialergico', 'pomada', 'vitamina', 'termômetro', 'termometro', 'curativo', 'band-aid', 'algodão', 'algodao', 'soro', 'xarope', 'colírio', 'colirio', 'gaze', 'álcool em gel', 'alcool em gel']
+      },
+      {
         id: 'Higiene',
         label: 'Higiene',
         aliases: ['higiene', 'higiene pessoal', 'banho'],
         subtitle: 'Cuidados pessoais e banho',
-        keywords: ['sabonete', 'shampoo', 'xampu', 'condicionador', 'creme dental', 'pasta de dente', 'escova de dente', 'desodorante', 'papel higiênico', 'papel higienico', 'absorvente', 'fio dental', 'algodão', 'algodao', 'cotonete', 'barbear']
+        keywords: ['sabonete', 'shampoo', 'xampu', 'condicionador', 'creme dental', 'pasta de dente', 'escova de dente', 'desodorante', 'papel higiênico', 'papel higienico', 'absorvente', 'fio dental', 'cotonete', 'barbear']
       },
       {
         id: 'Limpeza',
@@ -818,22 +817,12 @@
         label: 'Infantil',
         aliases: ['infantil', 'bebe', 'bebê', 'crianca', 'criança'],
         subtitle: 'Bebês e crianças',
-        keywords: ['fralda', 'lenço umedecido', 'lenco umedecido', 'pomada', 'papinha', 'mamadeira', 'chupeta', 'fórmula', 'formula', 'talco', 'sabonete infantil', 'shampoo infantil']
+        keywords: ['lenço umedecido', 'lenco umedecido', 'papinha', 'mamadeira', 'chupeta', 'fórmula', 'formula', 'talco', 'sabonete infantil', 'shampoo infantil']
       }
     ];
 
-    const FINANCE_STATUSES = [
-      'Programado',
-      'Em andamento',
-      'Atrasada',
-      'Pago',
-      'Recebido',
-      'Pago atrasado',
-      'Dizimar'
-    ];
-
+    const FINANCE_STATUSES = ['Programado', 'Em andamento', 'Atrasada', 'Pago', 'Recebido', 'Pago atrasado'];
     const PENDING_STATUS_SET = new Set(['Programado', 'Em andamento', 'Atrasada']);
-
     const STORAGE_KEYS = {
       THEME: 'lista_mercado_theme_v1',
       ACTIVE_TAB: 'control_app_active_tab_v1',
@@ -841,15 +830,15 @@
       FIN_FILTER: 'control_app_financas_filter_v1'
     };
 
-    function getCurrentYM() {
+    const getCurrentYM = () => {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    }
-
-    function getTodayISO() {
+    };
+    const getTodayISO = () => {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
+    };
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
     let currentUser = null;
     let activeTab = 'mercado';
@@ -859,278 +848,129 @@
     let pendingConfirmAction = null;
 
     let finEntries = [];
+    let finReminders = [];
     let finMonth = getCurrentYM();
     let finFilter = 'Todos';
 
-    /* ===================================================================
-     * 3. REFERÊNCIAS DO DOM & UTILITÁRIOS
-     * =================================================================== */
+    let tasksData = { lastResetDay: getTodayISO(), routine: [], todos: [] };
+    let notesData = [];
+
     const authScreen = document.getElementById('auth-screen');
     const appShell = document.getElementById('app-shell');
     const loginForm = document.getElementById('login-form');
-    const loginEmailInput = document.getElementById('login-email');
-    const loginPasswordInput = document.getElementById('login-password');
     const authErrorEl = document.getElementById('auth-error');
     const btnLoginSubmit = document.getElementById('btn-login-submit');
-    const btnLogout = document.getElementById('btn-logout');
-    const btnSyncCloud = document.getElementById('btn-sync-cloud');
-    const authThemeToggle = document.getElementById('auth-theme-toggle');
-
     const headerSubtitle = document.getElementById('header-subtitle');
-    const mercadoHeaderActions = document.getElementById('mercado-header-actions');
-    const financasHeaderActions = document.getElementById('financas-header-actions');
-    const tabMercadoBtn = document.getElementById('tab-mercado');
-    const tabFinancasBtn = document.getElementById('tab-financas');
-    const badgeMercadoCount = document.getElementById('badge-mercado-count');
-    const badgeFinancasCount = document.getElementById('badge-financas-count');
 
-    const viewMercado = document.getElementById('view-mercado');
-    const viewFinancas = document.getElementById('view-financas');
-    const mercadoFooter = document.getElementById('mercado-footer');
-
-    // Mercado DOM
-    const categoriesContainer = document.getElementById('categories-container');
-    const categoryChipsContainer = document.getElementById('category-chips');
-    const addItemForm = document.getElementById('add-item-form');
-    const inputItemName = document.getElementById('input-item-name');
-    const inputItemQty = document.getElementById('input-item-qty');
-    const autoDetectHint = document.getElementById('auto-detect-hint');
-    const pendingCountEl = document.getElementById('pending-count');
-    const completedCountEl = document.getElementById('completed-count');
-    const emptyStateEl = document.getElementById('empty-state');
-    const controlsBarEl = document.getElementById('controls-bar');
-    const btnClearCompleted = document.getElementById('btn-clear-completed');
-    const btnClearAll = document.getElementById('btn-clear-all');
-    const inlineConfirm = document.getElementById('inline-confirm');
-    const inlineConfirmText = document.getElementById('inline-confirm-text');
-    const btnConfirmYes = document.getElementById('btn-confirm-yes');
-    const btnConfirmCancel = document.getElementById('btn-confirm-cancel');
-    const btnWhatsapp = document.getElementById('btn-whatsapp');
-    const btnThemeToggle = document.getElementById('btn-theme-toggle');
-    const metaThemeColor = document.getElementById('meta-theme-color');
-
-    // Import Modal DOM
-    const btnOpenImport = document.getElementById('btn-open-import');
-    const modalImport = document.getElementById('modal-import');
-    const btnCloseImport = document.getElementById('btn-close-import');
-    const importTextarea = document.getElementById('import-textarea');
-    const btnPasteClipboard = document.getElementById('btn-paste-clipboard');
-    const btnConfirmImport = document.getElementById('btn-confirm-import');
-
-    // Finanças DOM
-    const btnPrevMonth = document.getElementById('btn-prev-month');
-    const btnNextMonth = document.getElementById('btn-next-month');
-    const btnCurrentMonth = document.getElementById('btn-current-month');
-    const finMonthLabel = document.getElementById('fin-month-label');
-    const finMonthKey = document.getElementById('fin-month-key');
-    const finEntriesList = document.getElementById('fin-entries-list');
-    const finEmptyState = document.getElementById('fin-empty-state');
-    const finEmptyDesc = document.getElementById('fin-empty-desc');
-
-    const modalFinance = document.getElementById('modal-finance');
-    const btnAddEntryInline = document.getElementById('btn-add-entry-inline');
-    const btnCloseFinance = document.getElementById('btn-close-finance');
-    const btnCancelFinance = document.getElementById('btn-cancel-finance');
-    const financeForm = document.getElementById('finance-form');
-    const btnTipoDespesa = document.getElementById('btn-tipo-despesa');
-    const btnTipoRecebido = document.getElementById('btn-tipo-recebido');
-    const titheCheckboxWrapper = document.getElementById('tithe-checkbox-wrapper');
-    const finTitheCheckbox = document.getElementById('fin-tithe-checkbox');
-    const finTipoInput = document.getElementById('fin-tipo-input');
-    const finDescInput = document.getElementById('fin-desc-input');
-    const finValorInput = document.getElementById('fin-valor-input');
-    const finDataInput = document.getElementById('fin-data-input');
-    const finStatusSelect = document.getElementById('fin-status-select');
-    const finObsInput = document.getElementById('fin-obs-input');
-    const btnExportCsv = document.getElementById('btn-export-csv');
-
-    function formatBRL(val) {
-      return (Number(val) || 0).toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-      });
-    }
-
-    function parseBRL(raw) {
-      if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
-      if (typeof raw !== 'string') return NaN;
-      let s = raw.replace(/R\$/gi, '').replace(/\s+/g, '').trim();
+    const escapeHTML = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const formatBRL = (v) => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const parseBRL = (raw) => {
+      let s = String(raw ?? '').replace(/R\$/gi, '').replace(/\s+/g, '').trim();
       if (!s) return NaN;
-      if (s.includes(',') && s.includes('.')) {
-        s = s.replace(/\./g, '').replace(',', '.');
-      } else if (s.includes(',')) {
-        s = s.replace(',', '.');
-      }
+      if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+      else if (s.includes(',')) s = s.replace(',', '.');
       const n = Number(s);
       return Number.isFinite(n) ? n : NaN;
-    }
-
-    function formatDateBR(iso) {
+    };
+    const formatDateBR = (iso) => {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
       return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || '');
-    }
+    };
 
-    function escapeHTML(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    let toastTimeout;
+    let toastTimer;
     function showToast(message, type = 'success') {
       const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-message');
-      const toastDot = document.getElementById('toast-dot');
-
-      toastMsg.textContent = message;
-      toastDot.className = 'w-2 h-2 rounded-full shrink-0 ' + (
-        type === 'warning' ? 'bg-[#FACC15]' :
-        type === 'info' ? 'bg-[#3B82F6]' : 'bg-[#22C55E]'
-      );
-
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-dot').className = 'w-2 h-2 rounded-full shrink-0 ' + (type === 'warning' ? 'bg-[#FACC15]' : type === 'info' ? 'bg-[#3B82F6]' : 'bg-[#22C55E]');
       toast.classList.remove('opacity-0', '-translate-y-2');
       toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', '-translate-y-2');
-      }, 2600);
+      }, 2500);
     }
 
-    /* ===================================================================
-     * 4. PERSISTÊNCIA FIRESTORE (DOCUMENTOS CONSOLIDADOS POR USUÁRIO)
-     * =================================================================== */
-    function getUserDocRef(docName) {
-      if (!currentUser) return null;
-      return doc(db, 'users', currentUser.uid, 'controlApp', docName);
+    const docRef = (name) => currentUser ? doc(db, 'users', currentUser.uid, 'controlApp', name) : null;
+
+    async function saveDoc(name, payload) {
+      updateHeader();
+      const ref = docRef(name);
+      if (!ref) return;
+      try {
+        await setDoc(ref, { ...payload, updatedAt: Date.now() });
+      } catch (e) {
+        console.error(e);
+        showToast('Falha ao salvar na nuvem', 'warning');
+      }
     }
 
     async function loadCloudData() {
       if (!currentUser) return;
       try {
-        const [mktSnap, finSnap] = await Promise.all([
-          getDoc(getUserDocRef('mercado')),
-          getDoc(getUserDocRef('financas'))
+        const [mkt, fin, tsk, nts] = await Promise.all([
+          getDoc(docRef('mercado')),
+          getDoc(docRef('financas')),
+          getDoc(docRef('tarefas')),
+          getDoc(docRef('notas'))
         ]);
+        items = Array.isArray(mkt.data()?.items) ? mkt.data().items : [];
+        finEntries = Array.isArray(fin.data()?.entries) ? fin.data().entries : [];
+        finReminders = Array.isArray(fin.data()?.reminders) ? fin.data().reminders : [];
 
-        const mktData = mktSnap.exists() ? mktSnap.data() : null;
-        items = Array.isArray(mktData?.items) ? mktData.items : [];
+        const rawT = tsk.data();
+        const today = getTodayISO();
+        tasksData = {
+          lastResetDay: rawT?.lastResetDay || today,
+          routine: Array.isArray(rawT?.routine) ? rawT.routine : [],
+          todos: Array.isArray(rawT?.todos) ? rawT.todos : []
+        };
+        if (tasksData.lastResetDay !== today) {
+          tasksData.lastResetDay = today;
+          tasksData.routine = tasksData.routine.map(r => ({ ...r, done: false }));
+          await saveDoc('tarefas', tasksData);
+        }
 
-        const finData = finSnap.exists() ? finSnap.data() : null;
-        const rawEntries = Array.isArray(finData?.entries) ? finData.entries : [];
-        finEntries = rawEntries.filter(
-          e => e && typeof e.description === 'string' && e.description.trim()
-        );
-      } catch (err) {
-        console.error('Erro ao ler dados do Firestore:', err);
-        showToast('Usando cache local (sem conexão com a nuvem)', 'warning');
+        notesData = Array.isArray(nts.data()?.notes) ? nts.data().notes : [];
+      } catch (e) {
+        console.error(e);
+        showToast('Usando cache local', 'warning');
       }
 
-      updateHeaderBadgesAndSubtitle();
-      if (activeTab === 'financas') {
-        renderFinancas();
-      } else {
-        renderList();
+      // Consome share_target APÓS carregar notas existentes para evitar sobrescrita
+      const params = new URLSearchParams(window.location.search);
+      const sharedText = [params.get('title'), params.get('text'), params.get('url')].filter(Boolean).join('\n').trim();
+      if (sharedText) {
+        notesData.unshift({ id: uid(), source: 'WhatsApp', text: sharedText, createdAt: new Date().toISOString() });
+        activeTab = 'notas';
+        await saveDoc('notas', { notes: notesData });
+        window.history.replaceState({}, '', window.location.pathname);
       }
-    }
 
-    async function persistMercadoToCloud() {
-      updateHeaderBadgesAndSubtitle();
-      const ref = getUserDocRef('mercado');
-      if (!ref) return;
-      try {
-        await setDoc(ref, {
-          items,
-          updatedAt: Date.now()
-        });
-      } catch (err) {
-        console.error('Erro ao salvar lista de mercado:', err);
-        showToast('Falha ao sincronizar lista na nuvem', 'warning');
-      }
-    }
-
-    async function persistFinancasToCloud() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.FIN_MONTH, finMonth);
-        localStorage.setItem(STORAGE_KEYS.FIN_FILTER, finFilter);
-      } catch (_) {}
-      updateHeaderBadgesAndSubtitle();
-
-      const ref = getUserDocRef('financas');
-      if (!ref) return;
-      try {
-        await setDoc(ref, {
-          entries: finEntries,
-          updatedAt: Date.now()
-        });
-      } catch (err) {
-        console.error('Erro ao salvar finanças:', err);
-        showToast('Falha ao sincronizar finanças na nuvem', 'warning');
-      }
-    }
-
-    /* ===================================================================
-     * 5. AUTENTICAÇÃO E-MAIL / SENHA + TRAVA DE CONTA ÚNICA
-     * =================================================================== */
-    function showAuthError(msg) {
-      authErrorEl.textContent = msg;
-      authErrorEl.classList.remove('hidden');
-    }
-
-    function clearAuthError() {
-      authErrorEl.textContent = '';
-      authErrorEl.classList.add('hidden');
-    }
-
-    function isEmailAllowed(email) {
-      const configured = ALLOWED_EMAIL.trim().toLowerCase();
-      if (!configured) return true;
-      return String(email || '').trim().toLowerCase() === configured;
+      setActiveTab(activeTab);
     }
 
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      clearAuthError();
-
-      const email = loginEmailInput.value.trim();
-      const password = loginPasswordInput.value;
-
+      authErrorEl.classList.add('hidden');
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
       btnLoginSubmit.disabled = true;
       btnLoginSubmit.textContent = 'Entrando...';
-
       try {
         await signInWithEmailAndPassword(auth, email, password);
-        loginPasswordInput.value = '';
-      } catch (err) {
-        const code = err?.code || '';
-        if (code === 'auth/invalid-credential' || code === 'auth/user-not-found' || code === 'auth/wrong-password') {
-          showAuthError('E-mail ou senha inválidos.');
-        } else if (code === 'auth/too-many-requests') {
-          showAuthError('Muitas tentativas. Aguarde um momento e tente novamente.');
-        } else {
-          showAuthError('Não foi possível entrar. Verifique sua conexão e credenciais.');
-        }
+        document.getElementById('login-password').value = '';
+      } catch (_) {
+        authErrorEl.textContent = 'E-mail ou senha inválidos.';
+        authErrorEl.classList.remove('hidden');
       } finally {
         btnLoginSubmit.disabled = false;
         btnLoginSubmit.textContent = 'Entrar';
       }
     });
 
-    btnLogout.addEventListener('click', async () => {
-      try {
-        await signOut(auth);
-        showToast('Sessão encerrada', 'info');
-      } catch (err) {
-        console.error('Erro ao sair:', err);
-      }
-    });
-
-    btnSyncCloud.addEventListener('click', async () => {
-      if (!currentUser) return;
+    document.getElementById('btn-logout').addEventListener('click', () => signOut(auth));
+    document.getElementById('btn-sync-cloud').addEventListener('click', async () => {
       await loadCloudData();
       showToast('Dados atualizados', 'info');
     });
@@ -1138,1001 +978,453 @@
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         currentUser = user;
-        clearAuthError();
         authScreen.classList.add('hidden');
         appShell.classList.remove('hidden');
-
-        loadFinancasPreferences();
-        setActiveTab(initialTab);
         await loadCloudData();
       } else {
         currentUser = null;
-        items = [];
-        finEntries = [];
         appShell.classList.add('hidden');
         authScreen.classList.remove('hidden');
       }
     });
 
-    /* ===================================================================
-     * 6. TEMA CLARO / ESCURO & ALTERNÂNCIA DE ABAS
-     * =================================================================== */
-    function applyThemeColorMeta(isDark) {
-      if (metaThemeColor) {
-        metaThemeColor.setAttribute('content', isDark ? '#121417' : '#F8FAFC');
-      }
-    }
-
-    function initTheme() {
-      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
-      const isDark = savedTheme !== 'light';
-      document.documentElement.classList.toggle('dark', isDark);
-      applyThemeColorMeta(isDark);
-    }
-
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
-      applyThemeColorMeta(isDark);
+      document.getElementById('meta-theme-color')?.setAttribute('content', isDark ? '#121417' : '#F8FAFC');
     }
+    document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
+    document.getElementById('auth-theme-toggle').addEventListener('click', toggleTheme);
 
-    btnThemeToggle.addEventListener('click', toggleTheme);
-    authThemeToggle.addEventListener('click', toggleTheme);
+    function updateHeader() {
+      const monthCount = finEntries.filter(e => e.date?.startsWith(finMonth)).length;
+      const openTasks = tasksData.todos.filter(t => !t.done).length + tasksData.routine.filter(r => !r.done).length;
+      document.getElementById('badge-mercado-count').textContent = String(items.length);
+      document.getElementById('badge-financas-count').textContent = String(monthCount);
+      document.getElementById('badge-tarefas-count').textContent = String(openTasks);
+      document.getElementById('badge-notas-count').textContent = String(notesData.length);
 
-    function updateHeaderBadgesAndSubtitle() {
-      const totalMkt = items.length;
-      const monthFinCount = finEntries.filter(e => e.date && e.date.startsWith(finMonth)).length;
-
-      badgeMercadoCount.textContent = String(totalMkt);
-      badgeFinancasCount.textContent = String(monthFinCount);
-
-      if (activeTab === 'mercado') {
-        headerSubtitle.textContent = totalMkt === 1 ? '1 item na lista' : `${totalMkt} itens na lista`;
-      } else {
-        headerSubtitle.textContent = monthFinCount === 1
-          ? `1 lançamento em ${finMonth}`
-          : `${monthFinCount} lançamentos em ${finMonth}`;
-      }
+      if (activeTab === 'mercado') headerSubtitle.textContent = items.length === 1 ? '1 item na lista' : `${items.length} itens na lista`;
+      else if (activeTab === 'financas') headerSubtitle.textContent = `${monthCount} lançamentos em ${finMonth}`;
+      else if (activeTab === 'tarefas') headerSubtitle.textContent = `${openTasks} pendentes`;
+      else headerSubtitle.textContent = `${notesData.length} notas`;
     }
 
     function setActiveTab(tab) {
-      activeTab = tab === 'financas' ? 'financas' : 'mercado';
-      try {
-        localStorage.setItem(STORAGE_KEYS.ACTIVE_TAB, activeTab);
-      } catch (_) {}
-
-      const isMercado = activeTab === 'mercado';
-      viewMercado.classList.toggle('hidden', !isMercado);
-      viewFinancas.classList.toggle('hidden', isMercado);
-      mercadoFooter.classList.toggle('hidden', !isMercado);
-      mercadoHeaderActions.classList.toggle('hidden', !isMercado);
-      mercadoHeaderActions.classList.toggle('flex', isMercado);
-      financasHeaderActions.classList.toggle('hidden', isMercado);
-      financasHeaderActions.classList.toggle('flex', !isMercado);
-
-      tabMercadoBtn.setAttribute('aria-selected', String(isMercado));
-      tabFinancasBtn.setAttribute('aria-selected', String(!isMercado));
-
-      const activeTabCls = 'bg-[#3B82F6] text-white border-[#3B82F6] shadow-xs shadow-blue-600/20';
-      const inactiveTabCls = 'bg-light-elevated dark:bg-dark-elevated text-slate-600 dark:text-slate-300 border-light-border dark:border-dark-border hover:bg-slate-200/70 dark:hover:bg-dark-border';
-
-      tabMercadoBtn.className = `flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 border cursor-pointer ${isMercado ? activeTabCls : inactiveTabCls}`;
-      tabFinancasBtn.className = `flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 border cursor-pointer ${!isMercado ? activeTabCls : inactiveTabCls}`;
-
-      badgeMercadoCount.className = `px-1.5 py-0.5 text-[11px] rounded-full tabular-nums ${isMercado ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-dark-border text-slate-700 dark:text-slate-300'}`;
-      badgeFinancasCount.className = `px-1.5 py-0.5 text-[11px] rounded-full tabular-nums ${!isMercado ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-dark-border text-slate-700 dark:text-slate-300'}`;
-
-      updateHeaderBadgesAndSubtitle();
-      if (!isMercado) {
-        renderFinancas();
-      } else {
-        renderList();
-      }
-    }
-
-    tabMercadoBtn.addEventListener('click', () => setActiveTab('mercado'));
-    tabFinancasBtn.addEventListener('click', () => setActiveTab('financas'));
-
-    /* ===================================================================
-     * 7. LÓGICA DA ABA MERCADO
-     * =================================================================== */
-    function renderCategoryChips() {
-      categoryChipsContainer.innerHTML = '';
-      CATEGORIES.forEach(cat => {
-        const isSelected = cat.id === selectedCategory;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.setAttribute('role', 'radio');
-        btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
-        btn.className = isSelected
-          ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#3B82F6] text-white shadow-xs flex items-center gap-1.5 shrink-0 cursor-pointer'
-          : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-light-elevated dark:bg-dark-elevated text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-dark-border flex items-center gap-1.5 shrink-0 cursor-pointer';
-
-        btn.innerHTML = `
-          <span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#FACC15]' : 'bg-slate-400 dark:bg-slate-500'}"></span>
-          <span>${cat.label}</span>
-        `;
-
-        btn.addEventListener('click', () => {
-          selectedCategory = cat.id;
-          userManuallySelectedCategory = true;
-          autoDetectHint.classList.add('hidden');
-          renderCategoryChips();
-        });
-
-        categoryChipsContainer.appendChild(btn);
-      });
-    }
-
-    function detectCategoryByKeyword(text) {
-      const val = text.trim().toLowerCase();
-      for (const cat of CATEGORIES) {
-        if (cat.keywords.some(kw => val.includes(kw))) {
-          return cat.id;
-        }
-      }
-      return null;
-    }
-
-    inputItemName.addEventListener('input', () => {
-      const val = inputItemName.value.trim();
-      if (!val) {
-        userManuallySelectedCategory = false;
-        autoDetectHint.classList.add('hidden');
-        return;
-      }
-      if (userManuallySelectedCategory) return;
-
-      const detected = detectCategoryByKeyword(val);
-      if (detected) {
-        if (selectedCategory !== detected) {
-          selectedCategory = detected;
-          renderCategoryChips();
-        }
-        autoDetectHint.classList.remove('hidden');
-      } else {
-        autoDetectHint.classList.add('hidden');
-      }
-    });
-
-    addItemForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = inputItemName.value.trim();
-      const qty = inputItemQty.value.trim();
-      if (!name) return;
-
-      items.push({
-        id: Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
-        name,
-        qty,
-        category: selectedCategory,
-        completed: false
-      });
-
-      inputItemName.value = '';
-      inputItemQty.value = '';
-      userManuallySelectedCategory = false;
-      autoDetectHint.classList.add('hidden');
-      inputItemName.focus();
-
-      renderList();
-      await persistMercadoToCloud();
-      showToast(`"${name}" adicionado em ${selectedCategory}`, 'info');
-    });
-
-    async function toggleItemCompleted(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      item.completed = !item.completed;
-      renderList();
-      await persistMercadoToCloud();
-    }
-
-    async function deleteItem(id) {
-      items = items.filter(i => i.id !== id);
-      renderList();
-      await persistMercadoToCloud();
-      showToast('Item removido', 'warning');
-    }
-
-    async function changeItemCategory(id, newCategory) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      item.category = newCategory;
-      renderList();
-      await persistMercadoToCloud();
-      showToast(`Movido para ${newCategory}`, 'info');
-    }
-
-    function renderList() {
-      const total = items.length;
-      const completed = items.filter(i => i.completed).length;
-      const pending = total - completed;
-
-      pendingCountEl.textContent = pending === 1 ? '1 pendente' : `${pending} pendentes`;
-      completedCountEl.textContent = completed === 1 ? '1 pego' : `${completed} pegos`;
-
-      btnClearCompleted.classList.toggle('hidden', completed === 0);
-
-      if (total === 0) {
-        emptyStateEl.classList.remove('hidden');
-        controlsBarEl.classList.add('hidden');
-        categoriesContainer.innerHTML = '';
-        updateHeaderBadgesAndSubtitle();
-        return;
-      }
-
-      emptyStateEl.classList.add('hidden');
-      controlsBarEl.classList.remove('hidden');
-      categoriesContainer.innerHTML = '';
-
-      CATEGORIES.forEach(cat => {
-        const catItems = items.filter(i => i.category === cat.id);
-        if (catItems.length === 0) return;
-
-        const sortedItems = [...catItems].sort((a, b) => Number(a.completed) - Number(b.completed));
-        const catPending = catItems.filter(i => !i.completed).length;
-
-        const section = document.createElement('section');
-        section.className = 'bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl overflow-hidden shadow-xs';
-
-        const header = document.createElement('div');
-        header.className = 'px-4 py-3 bg-light-elevated/60 dark:bg-dark-elevated/50 border-b border-light-border dark:border-dark-border flex items-center justify-between';
-        header.innerHTML = `
-          <div class="flex items-center gap-2.5">
-            <span class="w-2 h-2 rounded-full ${catPending > 0 ? 'bg-[#3B82F6]' : 'bg-[#22C55E]'}"></span>
-            <h2 class="text-sm font-bold tracking-tight text-slate-800 dark:text-slate-100">${cat.label}</h2>
-            <span class="text-[11px] text-slate-400 dark:text-slate-500 hidden sm:inline">• ${cat.subtitle}</span>
-          </div>
-          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/15 text-amber-700 dark:text-[#FACC15] border border-amber-400/25">
-            ${catItems.length}
-          </span>
-        `;
-        section.appendChild(header);
-
-        const ul = document.createElement('ul');
-        ul.className = 'divide-y divide-light-border dark:divide-dark-border';
-
-        sortedItems.forEach(item => {
-          const li = document.createElement('li');
-          li.className = 'animate-item px-4 py-2.5 flex items-center justify-between gap-3 group hover:bg-light-elevated/40 dark:hover:bg-dark-elevated/30';
-
-          const leftDiv = document.createElement('div');
-          leftDiv.className = 'flex items-center gap-3 flex-1 min-w-0 cursor-pointer select-none';
-          leftDiv.addEventListener('click', () => toggleItemCompleted(item.id));
-
-          const checkBtn = document.createElement('button');
-          checkBtn.type = 'button';
-          checkBtn.setAttribute('aria-label', item.completed ? 'Desmarcar item' : 'Marcar item como pego');
-          checkBtn.className = item.completed
-            ? 'w-5 h-5 rounded-lg bg-[#22C55E] text-white flex items-center justify-center shrink-0 cursor-pointer'
-            : 'w-5 h-5 rounded-lg border-2 border-slate-300 dark:border-slate-600 hover:border-[#3B82F6] flex items-center justify-center shrink-0 cursor-pointer';
-
-          if (item.completed) {
-            checkBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
-          }
-
-          const textWrapper = document.createElement('div');
-          textWrapper.className = 'flex items-baseline gap-2 min-w-0 flex-wrap';
-
-          const nameSpan = document.createElement('span');
-          nameSpan.className = item.completed
-            ? 'text-sm line-through text-slate-400 dark:text-slate-500 truncate'
-            : 'text-sm font-medium text-slate-800 dark:text-slate-100 truncate';
-          nameSpan.textContent = item.name;
-          textWrapper.appendChild(nameSpan);
-
-          if (item.qty) {
-            const qtyBadge = document.createElement('span');
-            qtyBadge.className = item.completed
-              ? 'text-[11px] px-1.5 py-0.5 rounded-md bg-slate-200/50 dark:bg-dark-elevated text-slate-400 dark:text-slate-500'
-              : 'text-[11px] px-1.5 py-0.5 rounded-md bg-blue-500/10 text-[#3B82F6] dark:text-blue-400 font-medium';
-            qtyBadge.textContent = item.qty;
-            textWrapper.appendChild(qtyBadge);
-          }
-
-          leftDiv.appendChild(checkBtn);
-          leftDiv.appendChild(textWrapper);
-
-          const rightDiv = document.createElement('div');
-          rightDiv.className = 'flex items-center gap-1.5 shrink-0';
-
-          const catSelect = document.createElement('select');
-          catSelect.setAttribute('aria-label', 'Mover para outro tópico');
-          catSelect.className = 'text-[11px] bg-transparent text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 rounded-lg px-1.5 py-1 outline-none cursor-pointer border border-transparent hover:border-light-border dark:hover:border-dark-border';
-          CATEGORIES.forEach(c => {
-            const opt = document.createElement('option');
-            opt.value = c.id;
-            opt.textContent = c.label;
-            opt.className = 'bg-white dark:bg-dark-surface text-slate-800 dark:text-slate-100';
-            if (c.id === item.category) opt.selected = true;
-            catSelect.appendChild(opt);
-          });
-          catSelect.addEventListener('change', (e) => changeItemCategory(item.id, e.target.value));
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.setAttribute('aria-label', 'Excluir item');
-          delBtn.className = 'p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer';
-          delBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>`;
-          delBtn.addEventListener('click', () => deleteItem(item.id));
-
-          rightDiv.appendChild(catSelect);
-          rightDiv.appendChild(delBtn);
-
-          li.appendChild(leftDiv);
-          li.appendChild(rightDiv);
-          ul.appendChild(li);
-        });
-
-        section.appendChild(ul);
-        categoriesContainer.appendChild(section);
-      });
-
-      updateHeaderBadgesAndSubtitle();
-    }
-
-    // Controles de Limpeza Inline
-    function showConfirm(message, action) {
-      inlineConfirmText.textContent = message;
-      pendingConfirmAction = action;
-      inlineConfirm.classList.remove('hidden');
-    }
-
-    btnClearCompleted.addEventListener('click', () => {
-      showConfirm('Remover todos os itens já marcados como pegos?', async () => {
-        items = items.filter(i => !i.completed);
-        renderList();
-        await persistMercadoToCloud();
-        showToast('Itens pegos removidos');
-      });
-    });
-
-    btnClearAll.addEventListener('click', () => {
-      showConfirm('Limpar toda a lista de mercado?', async () => {
-        items = [];
-        renderList();
-        await persistMercadoToCloud();
-        showToast('Lista limpa', 'warning');
-      });
-    });
-
-    btnConfirmCancel.addEventListener('click', () => {
-      inlineConfirm.classList.add('hidden');
-      pendingConfirmAction = null;
-    });
-
-    btnConfirmYes.addEventListener('click', async () => {
-      if (pendingConfirmAction) await pendingConfirmAction();
-      inlineConfirm.classList.add('hidden');
-      pendingConfirmAction = null;
-    });
-
-    // Exportação para WhatsApp
-    function generateWhatsAppText() {
-      if (items.length === 0) return '';
-      const pendingItems = items.filter(i => !i.completed);
-      const listToExport = pendingItems.length > 0 ? pendingItems : items;
-      const lines = ['*Lista de Mercado*'];
-
-      CATEGORIES.forEach(cat => {
-        const catItems = listToExport.filter(i => i.category === cat.id);
-        if (catItems.length === 0) return;
-        lines.push('');
-        lines.push(`*${cat.label}*`);
-        catItems.forEach(item => {
-          const qtyText = item.qty ? ` (${item.qty})` : '';
-          lines.push(`  • ${item.name}${qtyText}`);
-        });
-      });
-
-      return lines.join('\n');
-    }
-
-    btnWhatsapp.addEventListener('click', () => {
-      const text = generateWhatsAppText();
-      if (!text) {
-        showToast('Adicione itens antes de enviar no WhatsApp!', 'warning');
-        return;
-      }
-      const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
-      showToast('Abrindo WhatsApp...', 'success');
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    });
-
-    // Importação Inteligente de Lista do WhatsApp
-    function normalizeText(str) {
-      return str
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .trim();
-    }
-
-    function matchCategoryHeader(line) {
-      const cleaned = normalizeText(line.replace(/^\*+|\*+$/g, '').replace(/:+$/, ''));
-      if (!cleaned) return null;
-      for (const cat of CATEGORIES) {
-        if (cat.aliases.includes(cleaned)) return cat.id;
-      }
-      return null;
-    }
-
-    function parseAndMergeWhatsAppList(rawText) {
-      const lines = rawText.split(/\r?\n/);
-      let currentCategory = null;
-      const importedItems = [];
-
-      for (const rawLine of lines) {
-        const trimmed = rawLine.trim();
-        if (!trimmed) continue;
-
-        const cleanTitleCheck = normalizeText(trimmed.replace(/^\*+|\*+$/g, '').replace(/:+$/, ''));
-        if (cleanTitleCheck === 'lista de mercado' || cleanTitleCheck === 'lista de compras') {
-          continue;
-        }
-
-        const matchedCat = matchCategoryHeader(trimmed);
-        if (matchedCat) {
-          currentCategory = matchedCat;
-          continue;
-        }
-
-        const itemText = trimmed
-          .replace(/^[\s•\-\*·▪◦‣⁃]+/, '')
-          .replace(/\s*[✓✔☑]+$/, '')
-          .trim();
-
-        if (!itemText) continue;
-
-        let name = itemText;
-        let qty = '';
-        const qtyMatch = itemText.match(/^(.*?)\s*\(([^()]+)\)$/);
-        if (qtyMatch && qtyMatch[1].trim()) {
-          name = qtyMatch[1].trim();
-          qty = qtyMatch[2].trim();
-        }
-
-        const targetCategory = currentCategory || detectCategoryByKeyword(name) || 'Comida';
-        importedItems.push({
-          id: Date.now().toString(36) + Math.random().toString(36).substring(2, 7),
-          name,
-          qty,
-          category: targetCategory,
-          completed: false
-        });
-      }
-
-      return importedItems;
-    }
-
-    function openImportModal() {
-      importTextarea.value = '';
-      modalImport.classList.remove('hidden');
-      modalImport.classList.add('flex');
-      setTimeout(() => importTextarea.focus(), 50);
-    }
-
-    function closeImportModal() {
-      modalImport.classList.add('hidden');
-      modalImport.classList.remove('flex');
-    }
-
-    btnOpenImport.addEventListener('click', openImportModal);
-    btnCloseImport.addEventListener('click', closeImportModal);
-    modalImport.addEventListener('click', (e) => {
-      if (e.target === modalImport) closeImportModal();
-    });
-
-    btnPasteClipboard.addEventListener('click', async () => {
-      try {
-        if (navigator.clipboard && navigator.clipboard.readText) {
-          const clipText = await navigator.clipboard.readText();
-          if (clipText) {
-            importTextarea.value = clipText;
-            showToast('Texto colado!', 'info');
-            return;
-          }
-        }
-        importTextarea.focus();
-        showToast('Toque e segure na caixa acima para colar', 'warning');
-      } catch (_) {
-        importTextarea.focus();
-        showToast('Toque e segure na caixa acima para colar', 'warning');
-      }
-    });
-
-    btnConfirmImport.addEventListener('click', async () => {
-      const text = importTextarea.value.trim();
-      if (!text) {
-        showToast('Cole uma lista antes de importar', 'warning');
-        return;
-      }
-      const newItems = parseAndMergeWhatsAppList(text);
-      if (newItems.length === 0) {
-        showToast('Não encontrei itens válidos no texto', 'warning');
-        return;
-      }
-      items = [...items, ...newItems];
-      renderList();
-      closeImportModal();
-      await persistMercadoToCloud();
-      showToast(
-        newItems.length === 1
-          ? '1 item adicionado à sua lista!'
-          : `${newItems.length} itens adicionados à sua lista!`,
-        'success'
-      );
-    });
-
-    /* ===================================================================
-     * 8. LÓGICA DA ABA FINANÇAS (MÊS, FILTROS, RESUMO, CRUD E CSV NOTION)
-     * =================================================================== */
-    function loadFinancasPreferences() {
-      try {
-        const savedMonth = localStorage.getItem(STORAGE_KEYS.FIN_MONTH);
-        if (savedMonth && /^\d{4}-\d{2}$/.test(savedMonth)) {
-          finMonth = savedMonth;
-        }
-
-        const savedFilter = localStorage.getItem(STORAGE_KEYS.FIN_FILTER);
-        if (savedFilter && ['Todos', 'Pendentes', 'Concluídos'].includes(savedFilter)) {
-          finFilter = savedFilter;
-        }
-      } catch (_) {}
-    }
-
-    function shiftMonth(ym, delta) {
-      const m = /^(\d{4})-(\d{2})$/.exec(ym);
-      const dt = m
-        ? new Date(Number(m[1]), Number(m[2]) - 1 + delta, 1)
-        : new Date(new Date().getFullYear(), new Date().getMonth() + delta, 1);
-      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
-    }
-
-    function formatMonthTitle(ym) {
-      const m = /^(\d{4})-(\d{2})$/.exec(ym);
-      if (!m) return ym;
-      const dt = new Date(Number(m[1]), Number(m[2]) - 1, 1);
-      return dt.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-    }
-
-    btnPrevMonth.addEventListener('click', () => {
-      finMonth = shiftMonth(finMonth, -1);
-      try { localStorage.setItem(STORAGE_KEYS.FIN_MONTH, finMonth); } catch (_) {}
-      renderFinancas();
-    });
-
-    btnNextMonth.addEventListener('click', () => {
-      finMonth = shiftMonth(finMonth, 1);
-      try { localStorage.setItem(STORAGE_KEYS.FIN_MONTH, finMonth); } catch (_) {}
-      renderFinancas();
-    });
-
-    btnCurrentMonth.addEventListener('click', () => {
-      finMonth = getCurrentYM();
-      try { localStorage.setItem(STORAGE_KEYS.FIN_MONTH, finMonth); } catch (_) {}
-      renderFinancas();
-    });
-
-    document.querySelectorAll('.fin-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        finFilter = btn.getAttribute('data-fin-filter') || 'Todos';
-        try { localStorage.setItem(STORAGE_KEYS.FIN_FILTER, finFilter); } catch (_) {}
-        renderFinancas();
-      });
-    });
-
-    function setFinanceTipo(tipo) {
-      const isRecebido = tipo === 'Recebido';
-      finTipoInput.value = isRecebido ? 'Recebido' : 'Despesa';
-
-      const neutral = 'bg-light-elevated dark:bg-dark-elevated text-slate-700 dark:text-slate-200 border-light-border dark:border-dark-border';
-      btnTipoDespesa.className = `flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${!isRecebido ? 'bg-rose-600 text-white border-rose-600' : neutral}`;
-      btnTipoRecebido.className = `flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${isRecebido ? 'bg-[#22C55E] text-white border-[#22C55E]' : neutral}`;
-
-      if (isRecebido) {
-        titheCheckboxWrapper.classList.remove('hidden');
-        titheCheckboxWrapper.classList.add('inline-flex');
-      } else {
-        titheCheckboxWrapper.classList.add('hidden');
-        titheCheckboxWrapper.classList.remove('inline-flex');
-        finTitheCheckbox.checked = false;
-      }
-    }
-
-    btnTipoDespesa.addEventListener('click', () => setFinanceTipo('Despesa'));
-    btnTipoRecebido.addEventListener('click', () => setFinanceTipo('Recebido'));
-
-    function getLastDayOfMonthISO(ym) {
-      const match = /^(\d{4})-(\d{2})$/.exec(ym || '');
-      const base = match
-        ? new Date(Number(match[1]), Number(match[2]), 0)
-        : new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0);
-      return `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`;
-    }
-
-    function isReceivedCompleted(entry) {
-      return entry && entry.tipo === 'Recebido' && entry.status !== 'Programado';
-    }
-
-    function computeCompletedTitheForMonth(ym) {
-      const totalCompletedReceived = finEntries
-        .filter(
-          e =>
-            e &&
-            e.tipo === 'Recebido' &&
-            e.titheEnabled === true &&
-            e.date &&
-            e.date.startsWith(ym) &&
-            isReceivedCompleted(e)
-        )
-        .reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
-
-      return Math.round(totalCompletedReceived * 10) / 100;
-    }
-
-    function syncTitheForMonth(ym) {
-      if (!/^\d{4}-\d{2}$/.test(ym || '')) return null;
-      const targetTitheAmount = computeCompletedTitheForMonth(ym);
-      const lastDayISO = getLastDayOfMonthISO(ym);
-
-      const unpaidTithes = finEntries.filter(
-        e =>
-          e &&
-          typeof e.description === 'string' &&
-          e.description.trim().toLowerCase() === 'tithe' &&
-          e.date &&
-          e.date.startsWith(ym) &&
-          e.status !== 'Pago'
-      );
-
-      let primaryTithe = unpaidTithes[0] || null;
-      if (unpaidTithes.length > 1) {
-        const extraIds = new Set(unpaidTithes.slice(1).map(t => t.id));
-        finEntries = finEntries.filter(e => !extraIds.has(e.id));
-      }
-
-      if (targetTitheAmount <= 0) {
-        if (primaryTithe) {
-          finEntries = finEntries.filter(e => e.id !== primaryTithe.id);
-        }
-        return { mode: 'cleared', amount: 0, entry: null };
-      }
-
-      if (primaryTithe) {
-        primaryTithe.amount = targetTitheAmount;
-        primaryTithe.date = lastDayISO;
-        primaryTithe.tipo = 'Despesa';
-        primaryTithe.description = 'Tithe';
-        return { mode: 'updated', amount: targetTitheAmount, entry: primaryTithe };
-      }
-
-      const newTithe = {
-        id: Date.now().toString(36) + Math.random().toString(36).substring(2, 7),
-        tipo: 'Despesa',
-        description: 'Tithe',
-        amount: targetTitheAmount,
-        date: lastDayISO,
-        status: 'Programado',
-        notes: ''
-      };
-      finEntries.push(newTithe);
-      return { mode: 'created', amount: targetTitheAmount, entry: newTithe };
-    }
-
-    function openFinanceModal() {
-      financeForm.reset();
-      finTitheCheckbox.checked = false;
-      setFinanceTipo('Despesa');
-      finStatusSelect.value = 'Programado';
-      const today = getTodayISO();
-      finDataInput.value = today.startsWith(finMonth) ? today : `${finMonth}-01`;
-      modalFinance.classList.remove('hidden');
-      modalFinance.classList.add('flex');
-      setTimeout(() => finDescInput.focus(), 50);
-    }
-
-    function closeFinanceModal() {
-      modalFinance.classList.add('hidden');
-      modalFinance.classList.remove('flex');
-    }
-
-    btnAddEntryInline.addEventListener('click', openFinanceModal);
-    btnCloseFinance.addEventListener('click', closeFinanceModal);
-    btnCancelFinance.addEventListener('click', closeFinanceModal);
-    modalFinance.addEventListener('click', (e) => {
-      if (e.target === modalFinance) closeFinanceModal();
-    });
-
-    financeForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const tipo = finTipoInput.value === 'Recebido' ? 'Recebido' : 'Despesa';
-      const description = finDescInput.value.trim();
-      const amount = parseBRL(finValorInput.value);
-      const date = finDataInput.value;
-      const status = FINANCE_STATUSES.includes(finStatusSelect.value) ? finStatusSelect.value : 'Programado';
-      const notes = finObsInput.value.trim();
-      const titheEnabled = tipo === 'Recebido' && finTitheCheckbox.checked;
-
-      if (!description) {
-        showToast('Informe a descrição do lançamento', 'warning');
-        return;
-      }
-      if (!Number.isFinite(amount) || amount <= 0) {
-        showToast('Informe um valor válido maior que zero', 'warning');
-        return;
-      }
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        showToast('Informe uma data válida', 'warning');
-        return;
-      }
-
-      const createdEntry = {
-        id: Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
-        tipo,
-        description,
-        amount,
-        date,
-        status,
-        notes,
-        titheEnabled
-      };
-      finEntries.push(createdEntry);
-
-      let titheSync = null;
-      if (tipo === 'Recebido' && titheEnabled) {
-        titheSync = syncTitheForMonth(date.slice(0, 7));
-      }
-
-      finMonth = date.slice(0, 7);
-      closeFinanceModal();
-      renderFinancas();
-      await persistFinancasToCloud();
-
-      if (tipo === 'Recebido' && titheEnabled) {
-        if (status === 'Programado') {
-          showToast('Recebido salvo como Programado — Tithe será contabilizado ao concluir', 'info');
-        } else if (titheSync && titheSync.amount > 0) {
-          const tenPercent = Math.round(amount * 10) / 100;
-          const verb = titheSync.mode === 'created' ? 'Criado Tithe' : 'Atualizado Tithe';
-          showToast(`${verb}: +${formatBRL(tenPercent)} (total ${formatBRL(titheSync.amount)})`, 'success');
-        }
-      } else {
-        showToast(`${tipo} "${description}" salvo`, 'success');
-      }
-    });
-
-    async function updateFinanceStatus(id, newStatus) {
-      if (!FINANCE_STATUSES.includes(newStatus)) return;
-      const entry = finEntries.find(e => e.id === id);
-      if (!entry) return;
-      entry.status = newStatus;
-
-      if (entry.tipo === 'Recebido' && entry.titheEnabled && entry.date) {
-        syncTitheForMonth(entry.date.slice(0, 7));
-      }
-
-      renderFinancas();
-      await persistFinancasToCloud();
-      showToast(`Status: ${newStatus}`, 'info');
-    }
-
-    async function deleteFinanceEntry(id) {
-      const target = finEntries.find(e => e.id === id);
-      const affectedMonth = target && target.tipo === 'Recebido' && target.titheEnabled && target.date
-        ? target.date.slice(0, 7)
-        : null;
-
-      finEntries = finEntries.filter(e => e.id !== id);
-
-      if (affectedMonth) {
-        syncTitheForMonth(affectedMonth);
-      }
-
-      renderFinancas();
-      await persistFinancasToCloud();
-      showToast('Lançamento excluído', 'warning');
-    }
-
-    function isPendingStatus(status) {
-      return PENDING_STATUS_SET.has(status);
-    }
-
-    function renderFinancas() {
-      finMonthLabel.textContent = formatMonthTitle(finMonth);
-      finMonthKey.textContent = finMonth;
-
-      document.querySelectorAll('.fin-filter-btn').forEach(btn => {
-        const fname = btn.getAttribute('data-fin-filter');
-        const active = fname === finFilter;
-        btn.className = `fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${
-          active
-            ? 'bg-[#3B82F6] text-white border-[#3B82F6]'
+      activeTab = ['mercado', 'financas', 'tarefas', 'notas'].includes(tab) ? tab : 'mercado';
+      try { localStorage.setItem(STORAGE_KEYS.ACTIVE_TAB, activeTab); } catch (_) {}
+
+      ['mercado', 'financas', 'tarefas', 'notas'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== activeTab);
+        const btn = document.getElementById(`tab-${t}`);
+        const selected = t === activeTab;
+        btn.setAttribute('aria-selected', String(selected));
+        btn.className = `flex-1 min-w-[76px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 border cursor-pointer shrink-0 ${
+          selected
+            ? 'bg-[#3B82F6] text-white border-[#3B82F6] shadow-xs shadow-blue-600/20'
             : 'bg-light-elevated dark:bg-dark-elevated text-slate-600 dark:text-slate-300 border-light-border dark:border-dark-border hover:bg-slate-200/70 dark:hover:bg-dark-border'
         }`;
       });
 
-      const monthEntries = finEntries
-        .filter(e => e.date && e.date.startsWith(finMonth))
-        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      document.getElementById('mercado-footer').classList.toggle('hidden', activeTab !== 'mercado');
+      document.getElementById('mercado-header-actions').classList.toggle('hidden', activeTab !== 'mercado');
+      document.getElementById('mercado-header-actions').classList.toggle('flex', activeTab === 'mercado');
+      document.getElementById('financas-header-actions').classList.toggle('hidden', activeTab !== 'financas');
+      document.getElementById('financas-header-actions').classList.toggle('flex', activeTab === 'financas');
 
-      let recConcluido = 0;
-      let recPendente = 0;
-      let despConcluido = 0;
-      let despPendente = 0;
-
-      for (const e of monthEntries) {
-        const val = Number(e.amount) || 0;
-        const pending = isPendingStatus(e.status);
-        if (e.tipo === 'Recebido') {
-          if (pending) recPendente += val;
-          else recConcluido += val;
-        } else {
-          if (pending) despPendente += val;
-          else despConcluido += val;
-        }
-      }
-
-      const recTotal = recConcluido + recPendente;
-      const despTotal = despConcluido + despPendente;
-      const saldoRealizado = recConcluido - despConcluido;
-      const saldoPrevisto = recTotal - despTotal;
-
-      document.getElementById('fin-card-recebidos-total').textContent = formatBRL(recTotal);
-      document.getElementById('fin-card-recebidos-detail').textContent =
-        `Concluído: ${formatBRL(recConcluido)} · Previsto: ${formatBRL(recPendente)}`;
-
-      document.getElementById('fin-card-despesas-total').textContent = formatBRL(despTotal);
-      document.getElementById('fin-card-despesas-detail').textContent =
-        `Pago: ${formatBRL(despConcluido)} · Programado/Pend.: ${formatBRL(despPendente)}`;
-
-      const saldoEl = document.getElementById('fin-card-saldo-realizado');
-      saldoEl.textContent = formatBRL(saldoRealizado);
-      saldoEl.className = `text-lg sm:text-xl font-bold mt-1.5 tabular-nums ${
-        saldoRealizado >= 0 ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'
-      }`;
-
-      document.getElementById('fin-card-saldo-previsto').textContent =
-        `Saldo c/ pendentes: ${formatBRL(saldoPrevisto)}`;
-
-      const filtered = monthEntries.filter(e => {
-        if (finFilter === 'Pendentes') return isPendingStatus(e.status);
-        if (finFilter === 'Concluídos') return !isPendingStatus(e.status);
-        return true;
-      });
-
-      finEntriesList.innerHTML = '';
-
-      if (filtered.length === 0) {
-        finEmptyState.classList.remove('hidden');
-        finEmptyDesc.textContent = monthEntries.length === 0
-          ? `Nenhum lançamento registrado em ${finMonth}.`
-          : `Nenhum lançamento "${finFilter}" em ${finMonth}.`;
-        updateHeaderBadgesAndSubtitle();
-        return;
-      }
-
-      finEmptyState.classList.add('hidden');
-
-      filtered.forEach(entry => {
-        const isRecebido = entry.tipo === 'Recebido';
-        const pending = isPendingStatus(entry.status);
-
-        const card = document.createElement('div');
-        card.className = 'animate-item bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-
-        const optionsHtml = FINANCE_STATUSES.map(st =>
-          `<option value="${st}" ${st === entry.status ? 'selected' : ''}>${st}</option>`
-        ).join('');
-
-        card.innerHTML = `
-          <div class="min-w-0 flex-1 space-y-1">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                isRecebido
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-[#22C55E]'
-                  : 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
-              }">${escapeHTML(entry.tipo)}</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${
-                pending
-                  ? 'bg-amber-400/15 text-amber-700 dark:text-[#FACC15]'
-                  : 'bg-blue-500/15 text-[#3B82F6] dark:text-blue-400'
-              }">${pending ? 'Pendente' : 'Concluído'}</span>
-              <span class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">${escapeHTML(formatDateBR(entry.date))}</span>
-            </div>
-            <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 break-words">${escapeHTML(entry.description)}</div>
-            ${entry.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 break-words">${escapeHTML(entry.notes)}</p>` : ''}
-          </div>
-
-          <div class="flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-light-border dark:border-dark-border shrink-0">
-            <span class="text-sm font-bold tabular-nums ${
-              isRecebido ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'
-            }">${isRecebido ? '+' : '-'} ${escapeHTML(formatBRL(entry.amount))}</span>
-
-            <select aria-label="Alterar status"
-              class="fin-status-select text-xs rounded-xl px-2.5 py-1.5 bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-200 outline-none cursor-pointer">
-              ${optionsHtml}
-            </select>
-
-            <button type="button" aria-label="Excluir lançamento"
-              class="fin-delete-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
-            </button>
-          </div>
-        `;
-
-        card.querySelector('.fin-status-select').addEventListener('change', (ev) => {
-          updateFinanceStatus(entry.id, ev.target.value);
-        });
-
-        card.querySelector('.fin-delete-btn').addEventListener('click', () => {
-          deleteFinanceEntry(entry.id);
-        });
-
-        finEntriesList.appendChild(card);
-      });
-
-      updateHeaderBadgesAndSubtitle();
+      updateHeader();
+      if (activeTab === 'mercado') renderList();
+      else if (activeTab === 'financas') renderFinancas();
+      else if (activeTab === 'tarefas') renderTasks();
+      else renderNotes();
     }
 
-    // Exportação CSV (financas-AAAA-MM.csv) compatível com Mesclar do Notion
-    function escapeCsvField(val) {
-      const str = String(val ?? '');
-      return `"${str.replace(/"/g, '""')}"`;
-    }
-
-    btnExportCsv.addEventListener('click', () => {
-      const monthEntries = finEntries.filter(e => e.date && e.date.startsWith(finMonth));
-      if (monthEntries.length === 0) {
-        showToast(`Sem lançamentos em ${finMonth} para exportar`, 'warning');
-        return;
-      }
-
-      const headers = ['Nome', 'Tipo', 'Status', 'Valor', 'Data', 'Observação'];
-      const lines = [headers.map(escapeCsvField).join(';')];
-
-      for (const e of monthEntries) {
-        const valorBr = (Number(e.amount) || 0).toFixed(2).replace('.', ',');
-        lines.push([
-          e.description,
-          e.tipo,
-          e.status,
-          valorBr,
-          e.date,
-          e.notes || ''
-        ].map(escapeCsvField).join(';'));
-      }
-
-      const csvBlob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const filename = `financas-${finMonth}.csv`;
-      const url = URL.createObjectURL(csvBlob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-      showToast(`Exportado ${filename}`, 'success');
+    ['mercado', 'financas', 'tarefas', 'notas'].forEach(t => {
+      document.getElementById(`tab-${t}`).addEventListener('click', () => setActiveTab(t));
     });
 
-    /* ===================================================================
-     * 9. INICIALIZAÇÃO GERAL
-     * =================================================================== */
-    setupPWAManifestAndIcons();
-    initTheme();
-    loadFinancasPreferences();
-    renderCategoryChips();
+    // MERCADO
+    function renderCategoryChips() {
+      const container = document.getElementById('category-chips');
+      container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const isSelected = cat.id === selectedCategory;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected
+          ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#3B82F6] text-white shadow-xs flex items-center gap-1.5 shrink-0 cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-light-elevated dark:bg-dark-elevated text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-dark-border flex items-center gap-1.5 shrink-0 cursor-pointer';
+        btn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#FACC15]' : 'bg-slate-400 dark:bg-slate-500'}"></span><span>${cat.label}</span>`;
+        btn.addEventListener('click', () => {
+          selectedCategory = cat.id;
+          userManuallySelectedCategory = true;
+          document.getElementById('auto-detect-hint').classList.add('hidden');
+          renderCategoryChips();
+        });
+        container.appendChild(btn);
+      });
+    }
 
-    let initialTab = 'mercado';
-    try {
-      const savedTab = localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB);
-      if (savedTab === 'financas' || savedTab === 'mercado') {
-        initialTab = savedTab;
+    const detectCategory = (text) => {
+      const v = text.toLowerCase();
+      for (const c of CATEGORIES) if (c.keywords.some(k => v.includes(k))) return c.id;
+      return null;
+    };
+
+    const inputItemName = document.getElementById('input-item-name');
+    const inputItemQty = document.getElementById('input-item-qty');
+    inputItemName.addEventListener('input', () => {
+      const v = inputItemName.value.trim();
+      if (!v) { userManuallySelectedCategory = false; document.getElementById('auto-detect-hint').classList.add('hidden'); return; }
+      if (userManuallySelectedCategory) return;
+      const d = detectCategory(v);
+      if (d) { selectedCategory = d; renderCategoryChips(); document.getElementById('auto-detect-hint').classList.remove('hidden'); }
+    });
+
+    document.getElementById('add-item-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = inputItemName.value.trim();
+      if (!name) return;
+      items.push({ id: uid(), name, qty: inputItemQty.value.trim(), category: selectedCategory, completed: false });
+      inputItemName.value = ''; inputItemQty.value = ''; userManuallySelectedCategory = false;
+      document.getElementById('auto-detect-hint').classList.add('hidden');
+      renderList();
+      await saveDoc('mercado', { items });
+      showToast(`"${name}" adicionado em ${selectedCategory}`, 'info');
+    });
+
+    function renderList() {
+      const done = items.filter(i => i.completed).length;
+      document.getElementById('pending-count').textContent = `${items.length - done} pendentes`;
+      document.getElementById('completed-count').textContent = `${done} pegos`;
+      document.getElementById('btn-clear-completed').classList.toggle('hidden', done === 0);
+      document.getElementById('empty-state').classList.toggle('hidden', items.length > 0);
+      document.getElementById('controls-bar').classList.toggle('hidden', items.length === 0);
+
+      const container = document.getElementById('categories-container');
+      container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const list = items.filter(i => i.category === cat.id).sort((a, b) => Number(a.completed) - Number(b.completed));
+        if (!list.length) return;
+        const sec = document.createElement('section');
+        sec.className = 'bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl overflow-hidden shadow-xs';
+        sec.innerHTML = `<div class="px-4 py-3 bg-light-elevated/60 dark:bg-dark-elevated/50 border-b border-light-border dark:border-dark-border flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#3B82F6]"></span><h2 class="text-sm font-bold">${cat.label}</h2><span class="text-[11px] text-slate-400 hidden sm:inline">• ${cat.subtitle}</span></div><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/15 text-amber-700 dark:text-[#FACC15]">${list.length}</span></div>`;
+        const ul = document.createElement('ul');
+        ul.className = 'divide-y divide-light-border dark:divide-dark-border';
+        list.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'animate-item px-4 py-2.5 flex items-center justify-between gap-3';
+          li.innerHTML = `<button type="button" class="flex items-center gap-3 flex-1 min-w-0 text-left cursor-pointer"><span class="w-5 h-5 rounded-lg flex items-center justify-center border ${item.completed ? 'bg-[#22C55E] border-[#22C55E] text-white' : 'border-slate-300 dark:border-slate-600'}">${item.completed ? '✓' : ''}</span><span class="text-sm truncate ${item.completed ? 'line-through text-slate-400' : 'font-medium'}">${escapeHTML(item.name)}</span>${item.qty ? `<span class="text-[11px] px-1.5 py-0.5 rounded-md bg-blue-500/10 text-[#3B82F6] font-medium">${escapeHTML(item.qty)}</span>` : ''}</button><button type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 cursor-pointer" aria-label="Excluir item">✕</button>`;
+          li.querySelector('button').addEventListener('click', async () => { item.completed = !item.completed; renderList(); await saveDoc('mercado', { items }); });
+          li.querySelectorAll('button')[1].addEventListener('click', async () => { items = items.filter(x => x.id !== item.id); renderList(); await saveDoc('mercado', { items }); });
+          ul.appendChild(li);
+        });
+        sec.appendChild(ul);
+        container.appendChild(sec);
+      });
+      updateHeader();
+    }
+
+    document.getElementById('btn-clear-completed').addEventListener('click', () => {
+      document.getElementById('inline-confirm-text').textContent = 'Remover todos os itens já marcados como pegos?';
+      pendingConfirmAction = async () => { items = items.filter(i => !i.completed); renderList(); await saveDoc('mercado', { items }); };
+      document.getElementById('inline-confirm').classList.remove('hidden');
+    });
+    document.getElementById('btn-clear-all').addEventListener('click', () => {
+      document.getElementById('inline-confirm-text').textContent = 'Limpar toda a lista de mercado?';
+      pendingConfirmAction = async () => { items = []; renderList(); await saveDoc('mercado', { items }); };
+      document.getElementById('inline-confirm').classList.remove('hidden');
+    });
+    document.getElementById('btn-confirm-cancel').addEventListener('click', () => { pendingConfirmAction = null; document.getElementById('inline-confirm').classList.add('hidden'); });
+    document.getElementById('btn-confirm-yes').addEventListener('click', async () => { if (pendingConfirmAction) await pendingConfirmAction(); pendingConfirmAction = null; document.getElementById('inline-confirm').classList.add('hidden'); });
+
+    document.getElementById('btn-whatsapp').addEventListener('click', () => {
+      const pending = items.filter(i => !i.completed);
+      const src = pending.length ? pending : items;
+      if (!src.length) return showToast('Adicione itens antes de enviar no WhatsApp!', 'warning');
+      const lines = ['*Lista de Mercado*'];
+      CATEGORIES.forEach(c => {
+        const sub = src.filter(i => i.category === c.id);
+        if (!sub.length) return;
+        lines.push('', `*${c.label}*`);
+        sub.forEach(i => lines.push(`  • ${i.name}${i.qty ? ` (${i.qty})` : ''}`));
+      });
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+    });
+
+    // Importar Mercado
+    const modalImport = document.getElementById('modal-import');
+    document.getElementById('btn-open-import').addEventListener('click', () => { document.getElementById('import-textarea').value = ''; modalImport.classList.remove('hidden'); modalImport.classList.add('flex'); });
+    document.getElementById('btn-close-import').addEventListener('click', () => { modalImport.classList.add('hidden'); modalImport.classList.remove('flex'); });
+    document.getElementById('btn-paste-clipboard').addEventListener('click', async () => {
+      try { const t = await navigator.clipboard.readText(); if (t) document.getElementById('import-textarea').value = t; } catch (_) {}
+    });
+    document.getElementById('btn-confirm-import').addEventListener('click', async () => {
+      const raw = document.getElementById('import-textarea').value.trim();
+      if (!raw) return;
+      let currentCat = null;
+      const added = [];
+      for (const line of raw.split(/\r?\n/)) {
+        const t = line.trim();
+        if (!t) continue;
+        const clean = t.replace(/^\*+|\*+$/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        const catMatch = CATEGORIES.find(c => c.aliases.map(a => a.normalize('NFD').replace(/[\u0300-\u036f]/g, '')).includes(clean));
+        if (catMatch) { currentCat = catMatch.id; continue; }
+        const itemText = t.replace(/^[\s•\-\*]+/, '').trim();
+        if (!itemText) continue;
+        const m = itemText.match(/^(.*?)\s*\(([^()]+)\)$/);
+        const name = m ? m[1].trim() : itemText;
+        const qty = m ? m[2].trim() : '';
+        added.push({ id: uid(), name, qty, category: currentCat || detectCategory(name) || 'Comida', completed: false });
       }
+      items = [...items, ...added];
+      modalImport.classList.add('hidden'); modalImport.classList.remove('flex');
+      renderList();
+      await saveDoc('mercado', { items });
+      showToast(`${added.length} itens importados`);
+    });
+
+    // FINANÇAS + LEMBRETES + EXPORTAÇÃO CSV / EXCEL
+    const modalFinance = document.getElementById('modal-finance');
+    function setFinTipo(tipo) {
+      document.getElementById('fin-tipo-input').value = tipo;
+      const neutral = 'bg-light-elevated dark:bg-dark-elevated text-slate-700 dark:text-slate-200 border-light-border dark:border-dark-border';
+      document.getElementById('btn-tipo-despesa').className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${tipo === 'Despesa' ? 'bg-rose-600 text-white border-rose-600' : neutral}`;
+      document.getElementById('btn-tipo-recebido').className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${tipo === 'Recebido' ? 'bg-[#22C55E] text-white border-[#22C55E]' : neutral}`;
+    }
+    document.getElementById('btn-tipo-despesa').addEventListener('click', () => setFinTipo('Despesa'));
+    document.getElementById('btn-tipo-recebido').addEventListener('click', () => setFinTipo('Recebido'));
+
+    document.getElementById('btn-add-entry-inline').addEventListener('click', () => {
+      document.getElementById('finance-form').reset();
+      document.getElementById('fin-include-checkbox').checked = true;
+      setFinTipo('Despesa');
+      const today = getTodayISO();
+      document.getElementById('fin-data-input').value = today.startsWith(finMonth) ? today : `${finMonth}-01`;
+      modalFinance.classList.remove('hidden'); modalFinance.classList.add('flex');
+    });
+    const closeFinance = () => { modalFinance.classList.add('hidden'); modalFinance.classList.remove('flex'); };
+    document.getElementById('btn-close-finance').addEventListener('click', closeFinance);
+    document.getElementById('btn-cancel-finance').addEventListener('click', closeFinance);
+
+    document.getElementById('finance-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const tipo = document.getElementById('fin-tipo-input').value;
+      const description = document.getElementById('fin-desc-input').value.trim();
+      const amount = parseBRL(document.getElementById('fin-valor-input').value);
+      const date = document.getElementById('fin-data-input').value;
+      const status = document.getElementById('fin-status-select').value;
+      const notes = document.getElementById('fin-obs-input').value.trim();
+      const includeInList = document.getElementById('fin-include-checkbox').checked;
+      if (!description || !(amount > 0) || !date) return;
+
+      const entry = { id: uid(), tipo, description, amount, date, status, notes };
+      if (includeInList) {
+        finEntries.push(entry);
+        finMonth = date.slice(0, 7);
+      } else {
+        finReminders.push(entry);
+      }
+      closeFinance();
+      renderFinancas();
+      await saveDoc('financas', { entries: finEntries, reminders: finReminders });
+      showToast(includeInList ? 'Lançamento salvo' : 'Lembrete salvo');
+    });
+
+    const shiftMonth = (ym, d) => {
+      const [y, m] = ym.split('-').map(Number);
+      const dt = new Date(y, m - 1 + d, 1);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+    };
+    document.getElementById('btn-prev-month').addEventListener('click', () => { finMonth = shiftMonth(finMonth, -1); renderFinancas(); });
+    document.getElementById('btn-next-month').addEventListener('click', () => { finMonth = shiftMonth(finMonth, 1); renderFinancas(); });
+    document.getElementById('btn-current-month').addEventListener('click', () => { finMonth = getCurrentYM(); renderFinancas(); });
+    document.querySelectorAll('.fin-filter-btn').forEach(b => b.addEventListener('click', () => { finFilter = b.dataset.finFilter; renderFinancas(); }));
+
+    function renderFinancas() {
+      const [y, m] = finMonth.split('-').map(Number);
+      document.getElementById('fin-month-label').textContent = new Date(y, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      document.getElementById('fin-month-key').textContent = finMonth;
+      document.querySelectorAll('.fin-filter-btn').forEach(b => {
+        const active = b.dataset.finFilter === finFilter;
+        b.className = `fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${active ? 'bg-[#3B82F6] text-white border-[#3B82F6]' : 'bg-light-elevated dark:bg-dark-elevated text-slate-600 dark:text-slate-300 border-light-border dark:border-dark-border'}`;
+      });
+
+      const monthEntries = finEntries.filter(e => e.date?.startsWith(finMonth));
+      let recDone = 0, recPend = 0, despDone = 0, despPend = 0;
+      monthEntries.forEach(e => {
+        const v = Number(e.amount) || 0;
+        const pend = PENDING_STATUS_SET.has(e.status);
+        if (e.tipo === 'Recebido') { if (pend) recPend += v; else recDone += v; }
+        else { if (pend) despPend += v; else despDone += v; }
+      });
+
+      document.getElementById('fin-card-recebidos-total').textContent = formatBRL(recDone + recPend);
+      document.getElementById('fin-card-recebidos-detail').textContent = `Concluído: ${formatBRL(recDone)} · Previsto: ${formatBRL(recPend)}`;
+      document.getElementById('fin-card-despesas-total').textContent = formatBRL(despDone + despPend);
+      document.getElementById('fin-card-despesas-detail').textContent = `Pago: ${formatBRL(despDone)} · Programado/Pend.: ${formatBRL(despPend)}`;
+      const saldo = recDone - despDone;
+      const saldoEl = document.getElementById('fin-card-saldo-realizado');
+      saldoEl.textContent = formatBRL(saldo);
+      saldoEl.className = `text-lg sm:text-xl font-bold mt-1.5 tabular-nums ${saldo >= 0 ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'}`;
+      document.getElementById('fin-card-saldo-previsto').textContent = `Saldo c/ pendentes: ${formatBRL((recDone + recPend) - (despDone + despPend))}`;
+
+      const remBox = document.getElementById('fin-reminders-box');
+      const remList = document.getElementById('fin-reminders-list');
+      remBox.classList.toggle('hidden', finReminders.length === 0);
+      document.getElementById('fin-reminders-count').textContent = String(finReminders.length);
+      remList.innerHTML = '';
+      finReminders.forEach(r => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated text-xs';
+        row.innerHTML = `<div class="min-w-0"><span class="font-semibold">${escapeHTML(r.description)}</span> <span class="text-slate-400 tabular-nums">· ${formatDateBR(r.date)} · ${formatBRL(r.amount)}</span></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" class="px-2.5 py-1 rounded-lg bg-[#3B82F6] text-white font-semibold cursor-pointer">Lançar no mês</button><button type="button" class="px-2 py-1 text-rose-500 cursor-pointer">✕</button></div>`;
+        row.querySelectorAll('button')[0].addEventListener('click', async () => {
+          finEntries.push({ ...r, id: uid(), date: `${finMonth}-${(r.date || '').slice(8, 10) || '01'}` });
+          renderFinancas();
+          await saveDoc('financas', { entries: finEntries, reminders: finReminders });
+          showToast('Lançado no mês');
+        });
+        row.querySelectorAll('button')[1].addEventListener('click', async () => {
+          finReminders = finReminders.filter(x => x.id !== r.id);
+          renderFinancas();
+          await saveDoc('financas', { entries: finEntries, reminders: finReminders });
+        });
+        remList.appendChild(row);
+      });
+
+      const filtered = monthEntries.filter(e => finFilter === 'Pendentes' ? PENDING_STATUS_SET.has(e.status) : finFilter === 'Concluídos' ? !PENDING_STATUS_SET.has(e.status) : true);
+      const listEl = document.getElementById('fin-entries-list');
+      listEl.innerHTML = '';
+      document.getElementById('fin-empty-state').classList.toggle('hidden', filtered.length > 0);
+      document.getElementById('fin-empty-desc').textContent = `Sem lançamentos em ${finMonth}.`;
+
+      filtered.forEach(entry => {
+        const isRec = entry.tipo === 'Recebido';
+        const card = document.createElement('div');
+        card.className = 'animate-item bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        const opts = FINANCE_STATUSES.map(s => `<option value="${s}" ${s === entry.status ? 'selected' : ''}>${s}</option>`).join('');
+        card.innerHTML = `<div class="min-w-0 flex-1"><div class="flex items-center gap-2 text-xs"><span class="font-semibold ${isRec ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'}">${entry.tipo}</span><span class="text-slate-400 tabular-nums">${formatDateBR(entry.date)}</span></div><div class="text-sm font-semibold mt-0.5">${escapeHTML(entry.description)}</div>${entry.notes ? `<p class="text-xs text-slate-400">${escapeHTML(entry.notes)}</p>` : ''}</div><div class="flex items-center gap-2 shrink-0"><span class="text-sm font-bold tabular-nums ${isRec ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'}">${isRec ? '+' : '-'} ${formatBRL(entry.amount)}</span><select class="text-xs rounded-xl px-2 py-1.5 bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border cursor-pointer">${opts}</select><button type="button" class="p-1.5 text-slate-400 hover:text-rose-500 cursor-pointer">✕</button></div>`;
+        card.querySelector('select').addEventListener('change', async (ev) => { entry.status = ev.target.value; renderFinancas(); await saveDoc('financas', { entries: finEntries, reminders: finReminders }); });
+        card.querySelector('button').addEventListener('click', async () => { finEntries = finEntries.filter(x => x.id !== entry.id); renderFinancas(); await saveDoc('financas', { entries: finEntries, reminders: finReminders }); });
+        listEl.appendChild(card);
+      });
+      updateHeader();
+    }
+
+    function exportFinance(format) {
+      const rows = finEntries.filter(e => e.date?.startsWith(finMonth));
+      if (!rows.length) return showToast('Sem lançamentos para exportar', 'warning');
+      const headers = ['Descrição', 'Tipo', 'Status', 'Valor', 'Data', 'Observação'];
+      if (format === 'xls') {
+        const html = `<table><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(e => `<tr><td>${escapeHTML(e.description)}</td><td>${e.tipo}</td><td>${e.status}</td><td>${Number(e.amount).toFixed(2).replace('.', ',')}</td><td>${e.date}</td><td>${escapeHTML(e.notes || '')}</td></tr>`).join('')}</table>`;
+        triggerDownload(new Blob([`\uFEFF${html}`], { type: 'application/vnd.ms-excel;charset=utf-8;' }), `financas-${finMonth}.xls`);
+      } else {
+        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const lines = [headers.map(esc).join(';')];
+        rows.forEach(e => lines.push([e.description, e.tipo, e.status, Number(e.amount).toFixed(2).replace('.', ','), e.date, e.notes || ''].map(esc).join(';')));
+        triggerDownload(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }), `financas-${finMonth}.csv`);
+      }
+      showToast(`Exportado financas-${finMonth}.${format}`);
+    }
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    document.getElementById('btn-export-csv').addEventListener('click', () => exportFinance('csv'));
+    document.getElementById('btn-export-xls').addEventListener('click', () => exportFinance('xls'));
+
+    // TAREFAS
+    document.getElementById('task-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('task-title-input');
+      const title = input.value.trim();
+      if (!title) return;
+      const kind = document.getElementById('task-kind-select').value;
+      if (kind === 'routine') tasksData.routine.push({ id: uid(), title, done: false });
+      else tasksData.todos.push({ id: uid(), title, done: false });
+      input.value = '';
+      renderTasks();
+      await saveDoc('tarefas', tasksData);
+    });
+
+    document.getElementById('btn-clear-done-tasks').addEventListener('click', async () => {
+      tasksData.todos = tasksData.todos.filter(t => !t.done);
+      renderTasks();
+      await saveDoc('tarefas', tasksData);
+    });
+
+    function renderTasks() {
+      const rDone = tasksData.routine.filter(r => r.done).length;
+      document.getElementById('routine-counter').textContent = `${rDone}/${tasksData.routine.length}`;
+      document.getElementById('routine-empty').classList.toggle('hidden', tasksData.routine.length > 0);
+      const rList = document.getElementById('routine-list');
+      rList.innerHTML = '';
+      tasksData.routine.forEach(r => {
+        const li = document.createElement('li');
+        li.className = 'px-4 py-2.5 flex items-center justify-between gap-2 text-sm';
+        li.innerHTML = `<button type="button" class="flex items-center gap-2.5 flex-1 text-left cursor-pointer"><input type="checkbox" ${r.done ? 'checked' : ''} class="w-4 h-4 accent-[#3B82F6]" /><span class="${r.done ? 'line-through text-slate-400' : ''}">${escapeHTML(r.title)}</span></button><button type="button" class="text-xs text-slate-400 hover:text-rose-500 cursor-pointer">✕</button>`;
+        li.querySelector('button').addEventListener('click', async () => { r.done = !r.done; renderTasks(); await saveDoc('tarefas', tasksData); });
+        li.querySelectorAll('button')[1].addEventListener('click', async () => { tasksData.routine = tasksData.routine.filter(x => x.id !== r.id); renderTasks(); await saveDoc('tarefas', tasksData); });
+        rList.appendChild(li);
+      });
+
+      document.getElementById('btn-clear-done-tasks').classList.toggle('hidden', !tasksData.todos.some(t => t.done));
+      document.getElementById('todo-empty').classList.toggle('hidden', tasksData.todos.length > 0);
+      const tList = document.getElementById('todo-list');
+      tList.innerHTML = '';
+      tasksData.todos.forEach(t => {
+        const li = document.createElement('li');
+        li.className = 'px-4 py-2.5 flex items-center justify-between gap-2 text-sm';
+        li.innerHTML = `<button type="button" class="flex items-center gap-2.5 flex-1 text-left cursor-pointer"><input type="checkbox" ${t.done ? 'checked' : ''} class="w-4 h-4 accent-[#3B82F6]" /><span class="${t.done ? 'line-through text-slate-400' : ''}">${escapeHTML(t.title)}</span></button><button type="button" class="text-xs text-slate-400 hover:text-rose-500 cursor-pointer">✕</button>`;
+        li.querySelector('button').addEventListener('click', async () => { t.done = !t.done; renderTasks(); await saveDoc('tarefas', tasksData); });
+        li.querySelectorAll('button')[1].addEventListener('click', async () => { tasksData.todos = tasksData.todos.filter(x => x.id !== t.id); renderTasks(); await saveDoc('tarefas', tasksData); });
+        tList.appendChild(li);
+      });
+      updateHeader();
+    }
+
+    // NOTAS
+    document.getElementById('note-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ta = document.getElementById('note-text-input');
+      const text = ta.value.trim();
+      if (!text) return;
+      notesData.unshift({ id: uid(), source: document.getElementById('note-source-select').value, text, createdAt: new Date().toISOString() });
+      ta.value = '';
+      renderNotes();
+      await saveDoc('notas', { notes: notesData });
+    });
+
+    function renderNotes() {
+      const list = document.getElementById('notes-list');
+      list.innerHTML = '';
+      document.getElementById('notes-empty').classList.toggle('hidden', notesData.length > 0);
+      notesData.forEach(n => {
+        const card = document.createElement('div');
+        card.className = 'bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 space-y-2';
+        const dt = new Date(n.createdAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+        card.innerHTML = `<div class="flex items-center justify-between text-xs"><span class="px-2 py-0.5 rounded-full font-semibold ${n.source === 'WhatsApp' ? 'bg-emerald-500/15 text-emerald-600 dark:text-[#22C55E]' : 'bg-blue-500/15 text-[#3B82F6]'}">${escapeHTML(n.source)}</span><div class="flex items-center gap-2 text-slate-400"><span>${dt}</span><button type="button" class="hover:text-rose-500 cursor-pointer">✕</button></div></div><p class="text-sm whitespace-pre-wrap break-words">${escapeHTML(n.text)}</p>`;
+        card.querySelector('button').addEventListener('click', async () => { notesData = notesData.filter(x => x.id !== n.id); renderNotes(); await saveDoc('notas', { notes: notesData }); });
+        list.appendChild(card);
+      });
+      updateHeader();
+    }
+
+    // Inicialização
+    setupPWAManifestAndIcons();
+    const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+    document.documentElement.classList.toggle('dark', savedTheme !== 'light');
+    try {
+      const savedMonth = localStorage.getItem(STORAGE_KEYS.FIN_MONTH);
+      if (savedMonth && /^\d{4}-\d{2}$/.test(savedMonth)) finMonth = savedMonth;
+      const savedFilter = localStorage.getItem(STORAGE_KEYS.FIN_FILTER);
+      if (savedFilter && ['Todos', 'Pendentes', 'Concluídos'].includes(savedFilter)) finFilter = savedFilter;
+      const savedTab = localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB);
+      if (savedTab) activeTab = savedTab;
     } catch (_) {}
+    renderCategoryChips();
   </script>
 </body>
 </html>
