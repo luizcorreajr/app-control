@@ -192,20 +192,16 @@
               </button>
             </div>
 
-            <!-- Ações exclusivas da aba Finanças -->
+            <!-- Ação única de exportação da aba Finanças -->
             <div id="financas-header-actions" class="hidden items-center gap-1.5 sm:gap-2">
-              <button id="btn-export-csv" type="button" title="Exportar CSV do mês"
-                class="h-9 px-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#22C55E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <button id="btn-open-export" type="button" title="Exportar lançamentos do mês"
+                class="h-9 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#3B82F6] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
-                <span>CSV</span>
-              </button>
-              <button id="btn-export-xls" type="button" title="Exportar Excel (.xls) do mês"
-                class="h-9 px-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer">
-                <span>Excel</span>
+                <span>Exportar</span>
               </button>
             </div>
 
@@ -352,97 +348,80 @@
       </section>
 
       <!-- SEÇÃO FINANÇAS -->
-      <section id="view-financas" class="hidden space-y-4" aria-labelledby="tab-financas">
-        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-center justify-between sm:justify-start gap-2">
+      <section id="view-financas" class="hidden space-y-3" aria-labelledby="tab-financas">
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
               <button id="btn-prev-month" type="button" aria-label="Mês anterior"
-                class="w-9 h-9 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer">
+                class="w-8 h-8 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
               </button>
 
-              <div class="text-center min-w-[160px] px-2">
-                <div id="fin-month-label" class="text-sm sm:text-base font-bold capitalize text-slate-800 dark:text-slate-100">—</div>
-                <div id="fin-month-key" class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">—</div>
+              <div class="text-center min-w-[118px] px-1">
+                <div id="fin-month-label" class="text-sm font-bold capitalize leading-tight">—</div>
+                <div id="fin-month-key" class="text-[10px] text-slate-400 tabular-nums">—</div>
               </div>
 
               <button id="btn-next-month" type="button" aria-label="Próximo mês"
-                class="w-9 h-9 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer">
+                class="w-8 h-8 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </button>
 
               <button id="btn-current-month" type="button"
-                class="h-9 px-3 rounded-xl text-xs font-medium bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border text-slate-600 dark:text-slate-300 cursor-pointer">
+                class="h-8 px-2.5 rounded-xl text-xs font-medium bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-slate-600 dark:text-slate-300 cursor-pointer">
                 Hoje
               </button>
             </div>
 
             <button id="btn-add-entry-inline" type="button"
-              class="h-9 px-3.5 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs shadow-blue-600/20 cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              class="h-8 px-3 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19"></line>
                 <line x1="5" y1="12" x2="19" y2="12"></line>
               </svg>
-              <span>Novo lançamento</span>
+              <span>Novo</span>
             </button>
           </div>
 
-          <div class="pt-2.5 border-t border-light-border dark:border-dark-border flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Filtrar lançamentos">
-            <button data-fin-filter="Todos" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">Todos</button>
-            <button data-fin-filter="Entradas" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">Entradas</button>
-            <button data-fin-filter="Saídas" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">Saídas</button>
-            <button data-fin-filter="A Pagar" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">A Pagar</button>
-            <button data-fin-filter="A Receber" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">A Receber</button>
-            <button data-fin-filter="Pagos" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">Pagos</button>
-            <button data-fin-filter="Atrasados" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">Atrasados</button>
+          <div class="pt-2 border-t border-light-border dark:border-dark-border flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Filtrar lançamentos">
+            <button data-fin-filter="Todos" type="button" class="fin-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Todos</button>
+            <button data-fin-filter="Entradas" type="button" class="fin-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Entradas</button>
+            <button data-fin-filter="Saídas" type="button" class="fin-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Saídas</button>
+            <button data-fin-filter="A Pagar" type="button" class="fin-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer shrink-0">A Pagar</button>
+            <button data-fin-filter="A Receber" type="button" class="fin-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer shrink-0">A Receber</button>
+            <button data-fin-filter="Pagos" type="button" class="fin-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Pagos</button>
+            <button data-fin-filter="Atrasados" type="button" class="fin-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Atrasados</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 shadow-xs">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-emerald-600 dark:text-[#22C55E]">Recebidos</span>
-              <span class="w-2 h-2 rounded-full bg-[#22C55E]"></span>
-            </div>
-            <div id="fin-card-recebidos-total" class="text-lg sm:text-xl font-bold mt-1.5 tabular-nums text-slate-800 dark:text-slate-100">R$ 0,00</div>
-            <p id="fin-card-recebidos-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Recebido: R$ 0,00 · A receber: R$ 0,00</p>
+        <!-- Resumo compacto em grade de 3 colunas -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-2.5">
+            <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Recebidos</span>
+            <div id="fin-card-recebidos-total" class="text-xs sm:text-sm font-bold mt-0.5 tabular-nums truncate">R$ 0,00</div>
+            <p id="fin-card-recebidos-detail" class="text-[10px] text-slate-400 mt-0.5 tabular-nums truncate">0,00 pend.</p>
           </div>
 
-          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 shadow-xs">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-rose-600 dark:text-rose-400">Despesas</span>
-              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-            </div>
-            <div id="fin-card-despesas-total" class="text-lg sm:text-xl font-bold mt-1.5 tabular-nums text-slate-800 dark:text-slate-100">R$ 0,00</div>
-            <p id="fin-card-despesas-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Pago: R$ 0,00 · A pagar/Atras.: R$ 0,00</p>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-2.5">
+            <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Despesas</span>
+            <div id="fin-card-despesas-total" class="text-xs sm:text-sm font-bold mt-0.5 tabular-nums truncate">R$ 0,00</div>
+            <p id="fin-card-despesas-detail" class="text-[10px] text-slate-400 mt-0.5 tabular-nums truncate">0,00 pend.</p>
           </div>
 
-          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 shadow-xs">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-[#3B82F6]">Saldo</span>
-              <span class="w-2 h-2 rounded-full bg-[#3B82F6]"></span>
-            </div>
-            <div id="fin-card-saldo-realizado" class="text-lg sm:text-xl font-bold mt-1.5 tabular-nums">R$ 0,00</div>
-            <p id="fin-card-saldo-previsto" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Saldo c/ pendentes: R$ 0,00</p>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-2.5">
+            <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Saldo</span>
+            <div id="fin-card-saldo-realizado" class="text-xs sm:text-sm font-bold mt-0.5 tabular-nums truncate">R$ 0,00</div>
+            <p id="fin-card-saldo-previsto" class="text-[10px] text-slate-400 mt-0.5 tabular-nums truncate">Prev: 0,00</p>
           </div>
         </div>
 
-        <!-- Lembretes & Contas Fixas -->
-        <div id="fin-reminders-box" class="hidden bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 shadow-xs space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Lembretes & Vencimentos</h2>
-            <span id="fin-reminders-count" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-700 dark:text-[#FACC15] font-semibold tabular-nums">0</span>
-          </div>
-          <div id="fin-reminders-list" class="space-y-2"></div>
-        </div>
+        <div id="fin-entries-list" class="space-y-2"></div>
 
-        <div id="fin-entries-list" class="space-y-2.5"></div>
-
-        <div id="fin-empty-state" class="hidden text-center py-12 px-4 bg-light-surface dark:bg-dark-surface border border-dashed border-light-border dark:border-dark-border rounded-2xl">
+        <div id="fin-empty-state" class="hidden text-center py-10 px-4 bg-light-surface dark:bg-dark-surface border border-dashed border-light-border dark:border-dark-border rounded-2xl">
           <h2 class="text-sm font-semibold text-slate-700 dark:text-slate-200">Nenhum lançamento encontrado</h2>
           <p id="fin-empty-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">
             Adicione uma Despesa ou Recebido para este mês.
@@ -578,21 +557,20 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: NOVO LANÇAMENTO FINANCEIRO                                     -->
+  <!-- MODAL: NOVO / EDITAR LANÇAMENTO FINANCEIRO                            -->
   <!-- ===================================================================== -->
   <div id="modal-finance" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl max-w-md w-full p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-light-border dark:border-dark-border">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#3B82F6]"></span>
-          <h3 class="text-sm font-bold">Novo Lançamento Financeiro</h3>
-        </div>
+        <h3 id="finance-modal-title" class="text-sm font-bold">Novo lançamento</h3>
         <button id="btn-close-finance" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer" aria-label="Fechar modal">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
 
       <form id="finance-form" class="mt-3.5 space-y-3">
+        <input type="hidden" id="fin-edit-id" value="" />
+
         <div>
           <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Tipo</label>
           <div class="flex items-center gap-2">
@@ -604,7 +582,7 @@
 
         <div>
           <label for="fin-desc-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Descrição</label>
-          <input id="fin-desc-input" type="text" required placeholder="Ex: Aluguel, Salário, Energia..."
+          <input id="fin-desc-input" type="text" required
             class="w-full h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm outline-none" />
         </div>
 
@@ -627,36 +605,59 @@
         </div>
 
         <div id="fin-paid-date-wrap">
-          <label for="fin-paid-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Data de pagamento (opcional — atualize quando pagar)</label>
-          <input id="fin-paid-input" type="date"
-            class="w-full h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm tabular-nums outline-none" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="hidden sm:block"></div>
+            <div>
+              <label for="fin-paid-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Data de pagamento</label>
+              <input id="fin-paid-input" type="date"
+                class="w-full h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm tabular-nums outline-none" />
+            </div>
+          </div>
         </div>
 
         <div id="fin-received-status-wrap" class="hidden">
-          <label for="fin-received-select" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Status</label>
-          <select id="fin-received-select"
-            class="w-full h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm outline-none cursor-pointer">
-            <option value="A receber">A receber</option>
-            <option value="Recebido">Recebido</option>
-          </select>
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Status</label>
+          <div class="flex items-center gap-2">
+            <button id="btn-rec-pendente" type="button" data-rec-status="A receber" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer">A receber</button>
+            <button id="btn-rec-recebido" type="button" data-rec-status="Recebido" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer">Recebido</button>
+          </div>
+          <input type="hidden" id="fin-received-status-input" value="A receber" />
         </div>
-
-        <label for="fin-include-checkbox" class="flex items-center gap-2.5 py-2 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs font-medium cursor-pointer select-none">
-          <input id="fin-include-checkbox" type="checkbox" checked class="w-4 h-4 rounded accent-[#3B82F6] cursor-pointer" />
-          <span>Incluir na lista de lançamentos (desmarque para deixar só como lembrete)</span>
-        </label>
 
         <div>
           <label for="fin-obs-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Observação</label>
-          <textarea id="fin-obs-input" rows="2" placeholder="Opcional (ex: parcela 2/6, PIX...)"
+          <textarea id="fin-obs-input" rows="2"
             class="w-full p-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs outline-none resize-none"></textarea>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2">
           <button id="btn-cancel-finance" type="button" class="px-3.5 py-2 rounded-xl bg-light-elevated dark:bg-dark-elevated text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer">Cancelar</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold cursor-pointer">Salvar lançamento</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold cursor-pointer">Salvar</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: ESCOLHER FORMATO DE EXPORTAÇÃO                                 -->
+  <!-- ===================================================================== -->
+  <div id="modal-export" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl max-w-xs w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between pb-2.5 border-b border-light-border dark:border-dark-border">
+        <h3 class="text-sm font-bold">Exportar mês</h3>
+        <button id="btn-close-export" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer" aria-label="Fechar modal">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">Escolha o formato para baixar os lançamentos:</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btn-export-csv" type="button" class="py-2.5 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border text-xs font-semibold cursor-pointer">
+          CSV
+        </button>
+        <button id="btn-export-xls" type="button" class="py-2.5 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated hover:bg-slate-200/80 dark:hover:bg-dark-border border border-light-border dark:border-dark-border text-xs font-semibold cursor-pointer">
+          Excel (.xls)
+        </button>
+      </div>
     </div>
   </div>
 
@@ -880,9 +881,9 @@
       const n = Number(s);
       return Number.isFinite(n) ? n : NaN;
     };
-    const formatDateBR = (iso) => {
+    const formatShortDate = (iso) => {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
-      return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || '');
+      return m ? `${m[3]}/${m[2]}` : (iso || '');
     };
 
     function computeEntryStatus(entry, todayISO = getTodayISO()) {
@@ -1217,13 +1218,26 @@
       showToast(`${added.length} itens importados`);
     });
 
-    // FINANÇAS + LEMBRETES + EXPORTAÇÃO CSV / EXCEL
+    // FINANÇAS + MODAL EDITAR + EXPORTAR UNIFICADO
     const modalFinance = document.getElementById('modal-finance');
+    const modalExport = document.getElementById('modal-export');
+
+    function setReceivedStatusButtons(status) {
+      const val = status === 'Recebido' ? 'Recebido' : 'A receber';
+      document.getElementById('fin-received-status-input').value = val;
+      const neutral = 'bg-light-elevated dark:bg-dark-elevated text-slate-600 dark:text-slate-300 border-light-border dark:border-dark-border';
+      const active = 'bg-[#3B82F6] text-white border-[#3B82F6]';
+      document.getElementById('btn-rec-pendente').className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${val === 'A receber' ? active : neutral}`;
+      document.getElementById('btn-rec-recebido').className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${val === 'Recebido' ? active : neutral}`;
+    }
+    document.getElementById('btn-rec-pendente').addEventListener('click', () => setReceivedStatusButtons('A receber'));
+    document.getElementById('btn-rec-recebido').addEventListener('click', () => setReceivedStatusButtons('Recebido'));
+
     function syncFinanceFormFields(tipo) {
       document.getElementById('fin-tipo-input').value = tipo;
       const neutral = 'bg-light-elevated dark:bg-dark-elevated text-slate-700 dark:text-slate-200 border-light-border dark:border-dark-border';
-      document.getElementById('btn-tipo-despesa').className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${tipo === 'Despesa' ? 'bg-rose-600 text-white border-rose-600' : neutral}`;
-      document.getElementById('btn-tipo-recebido').className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${tipo === 'Recebido' ? 'bg-[#22C55E] text-white border-[#22C55E]' : neutral}`;
+      document.getElementById('btn-tipo-despesa').className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${tipo === 'Despesa' ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-800 dark:border-slate-100' : neutral}`;
+      document.getElementById('btn-tipo-recebido').className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${tipo === 'Recebido' ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-800 dark:border-slate-100' : neutral}`;
 
       const isReceived = tipo === 'Recebido';
       document.getElementById('fin-single-date-wrap').classList.toggle('hidden', !isReceived);
@@ -1234,55 +1248,75 @@
     document.getElementById('btn-tipo-despesa').addEventListener('click', () => syncFinanceFormFields('Despesa'));
     document.getElementById('btn-tipo-recebido').addEventListener('click', () => syncFinanceFormFields('Recebido'));
 
-    document.getElementById('btn-add-entry-inline').addEventListener('click', () => {
+    function openFinanceModal(entry = null) {
       document.getElementById('finance-form').reset();
-      document.getElementById('fin-include-checkbox').checked = true;
-      document.getElementById('fin-received-select').value = 'A receber';
-      syncFinanceFormFields('Despesa');
       const today = getTodayISO();
       const defaultDate = today.startsWith(finMonth) ? today : `${finMonth}-01`;
-      document.getElementById('fin-data-input').value = defaultDate;
-      document.getElementById('fin-due-input').value = defaultDate;
-      document.getElementById('fin-paid-input').value = '';
-      modalFinance.classList.remove('hidden'); modalFinance.classList.add('flex');
-    });
+
+      if (entry) {
+        document.getElementById('finance-modal-title').textContent = 'Editar lançamento';
+        document.getElementById('fin-edit-id').value = entry.id;
+        syncFinanceFormFields(entry.tipo);
+        document.getElementById('fin-desc-input').value = entry.description || '';
+        document.getElementById('fin-valor-input').value = String(Number(entry.amount || 0).toFixed(2)).replace('.', ',');
+        document.getElementById('fin-data-input').value = entry.date || defaultDate;
+        document.getElementById('fin-due-input').value = entry.dueDate || entry.date || defaultDate;
+        document.getElementById('fin-paid-input').value = entry.paidDate || '';
+        setReceivedStatusButtons(entry.status === 'Recebido' ? 'Recebido' : 'A receber');
+        document.getElementById('fin-obs-input').value = entry.notes || '';
+      } else {
+        document.getElementById('finance-modal-title').textContent = 'Novo lançamento';
+        document.getElementById('fin-edit-id').value = '';
+        syncFinanceFormFields('Despesa');
+        document.getElementById('fin-data-input').value = defaultDate;
+        document.getElementById('fin-due-input').value = defaultDate;
+        document.getElementById('fin-paid-input').value = '';
+        setReceivedStatusButtons('A receber');
+      }
+
+      modalFinance.classList.remove('hidden');
+      modalFinance.classList.add('flex');
+    }
+
+    document.getElementById('btn-add-entry-inline').addEventListener('click', () => openFinanceModal(null));
     const closeFinance = () => { modalFinance.classList.add('hidden'); modalFinance.classList.remove('flex'); };
     document.getElementById('btn-close-finance').addEventListener('click', closeFinance);
     document.getElementById('btn-cancel-finance').addEventListener('click', closeFinance);
 
     document.getElementById('finance-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const editId = document.getElementById('fin-edit-id').value;
       const tipo = document.getElementById('fin-tipo-input').value;
       const description = document.getElementById('fin-desc-input').value.trim();
       const amount = parseBRL(document.getElementById('fin-valor-input').value);
       const notes = document.getElementById('fin-obs-input').value.trim();
-      const includeInList = document.getElementById('fin-include-checkbox').checked;
       if (!description || !(amount > 0)) return;
 
       let entry;
       if (tipo === 'Recebido') {
         const date = document.getElementById('fin-data-input').value;
         if (!date) return;
-        const status = document.getElementById('fin-received-select').value === 'Recebido' ? 'Recebido' : 'A receber';
-        entry = normalizeEntry({ id: uid(), tipo, description, amount, date, dueDate: date, paidDate: '', status, notes });
+        const status = document.getElementById('fin-received-status-input').value === 'Recebido' ? 'Recebido' : 'A receber';
+        entry = normalizeEntry({ id: editId || uid(), tipo, description, amount, date, dueDate: date, paidDate: '', status, notes });
       } else {
         const dueDate = document.getElementById('fin-due-input').value;
         if (!dueDate) return;
         const paidDate = document.getElementById('fin-paid-input').value || '';
-        entry = normalizeEntry({ id: uid(), tipo, description, amount, date: dueDate, dueDate, paidDate, notes });
+        entry = normalizeEntry({ id: editId || uid(), tipo, description, amount, date: dueDate, dueDate, paidDate, notes });
       }
 
-      if (includeInList) {
-        finEntries.push(entry);
-        finMonth = entry.date.slice(0, 7);
-        try { localStorage.setItem(STORAGE_KEYS.FIN_MONTH, finMonth); } catch (_) {}
+      if (editId) {
+        finEntries = finEntries.map(x => x.id === editId ? entry : x);
       } else {
-        finReminders.push(entry);
+        finEntries.push(entry);
       }
+      finMonth = entry.date.slice(0, 7);
+      try { localStorage.setItem(STORAGE_KEYS.FIN_MONTH, finMonth); } catch (_) {}
+
       closeFinance();
       renderFinancas();
       await saveDoc('financas', { entries: finEntries, reminders: finReminders });
-      showToast(includeInList ? 'Lançamento salvo' : 'Lembrete salvo');
+      showToast(editId ? 'Lançamento atualizado' : 'Lançamento salvo');
     });
 
     const shiftMonth = (ym, d) => {
@@ -1325,11 +1359,11 @@
     function renderFinancas() {
       const todayISO = getTodayISO();
       const [y, m] = finMonth.split('-').map(Number);
-      document.getElementById('fin-month-label').textContent = new Date(y, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      document.getElementById('fin-month-label').textContent = new Date(y, m - 1, 1).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
       document.getElementById('fin-month-key').textContent = finMonth;
       document.querySelectorAll('.fin-filter-btn').forEach(b => {
         const active = b.dataset.finFilter === finFilter;
-        b.className = `fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0 ${active ? 'bg-[#3B82F6] text-white border-[#3B82F6]' : 'bg-light-elevated dark:bg-dark-elevated text-slate-600 dark:text-slate-300 border-light-border dark:border-dark-border'}`;
+        b.className = `fin-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer shrink-0 ${active ? 'bg-[#3B82F6] text-white border-[#3B82F6]' : 'bg-light-elevated dark:bg-dark-elevated text-slate-600 dark:text-slate-300 border-light-border dark:border-dark-border'}`;
       });
 
       const monthEntries = finEntries.filter(e => e.date?.startsWith(finMonth)).map(e => ({
@@ -1350,39 +1384,14 @@
       });
 
       document.getElementById('fin-card-recebidos-total').textContent = formatBRL(recDone + recPend);
-      document.getElementById('fin-card-recebidos-detail').textContent = `Recebido: ${formatBRL(recDone)} · A receber: ${formatBRL(recPend)}`;
+      document.getElementById('fin-card-recebidos-detail').textContent = `${formatBRL(recPend)} a receber`;
       document.getElementById('fin-card-despesas-total').textContent = formatBRL(despDone + despPend);
-      document.getElementById('fin-card-despesas-detail').textContent = `Pago: ${formatBRL(despDone)} · A pagar/Atras.: ${formatBRL(despPend)}`;
+      document.getElementById('fin-card-despesas-detail').textContent = `${formatBRL(despPend)} pendente`;
       const saldo = recDone - despDone;
       const saldoEl = document.getElementById('fin-card-saldo-realizado');
       saldoEl.textContent = formatBRL(saldo);
-      saldoEl.className = `text-lg sm:text-xl font-bold mt-1.5 tabular-nums ${saldo >= 0 ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'}`;
-      document.getElementById('fin-card-saldo-previsto').textContent = `Saldo c/ pendentes: ${formatBRL((recDone + recPend) - (despDone + despPend))}`;
-
-      const remBox = document.getElementById('fin-reminders-box');
-      const remList = document.getElementById('fin-reminders-list');
-      remBox.classList.toggle('hidden', finReminders.length === 0);
-      document.getElementById('fin-reminders-count').textContent = String(finReminders.length);
-      remList.innerHTML = '';
-      finReminders.forEach(r => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated text-xs';
-        row.innerHTML = `<div class="min-w-0"><span class="font-semibold">${escapeHTML(r.description)}</span> <span class="text-slate-400 tabular-nums">· ${formatDateBR(r.dueDate || r.date)} · ${formatBRL(r.amount)}</span></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" class="px-2.5 py-1 rounded-lg bg-[#3B82F6] text-white font-semibold cursor-pointer">Lançar no mês</button><button type="button" class="px-2 py-1 text-rose-500 cursor-pointer">✕</button></div>`;
-        row.querySelectorAll('button')[0].addEventListener('click', async () => {
-          const day = (r.dueDate || r.date || '').slice(8, 10) || '01';
-          const dueDate = `${finMonth}-${day}`;
-          finEntries.push(normalizeEntry({ ...r, id: uid(), date: dueDate, dueDate, paidDate: '' }));
-          renderFinancas();
-          await saveDoc('financas', { entries: finEntries, reminders: finReminders });
-          showToast('Lançado no mês');
-        });
-        row.querySelectorAll('button')[1].addEventListener('click', async () => {
-          finReminders = finReminders.filter(x => x.id !== r.id);
-          renderFinancas();
-          await saveDoc('financas', { entries: finEntries, reminders: finReminders });
-        });
-        remList.appendChild(row);
-      });
+      saldoEl.className = `text-xs sm:text-sm font-bold mt-0.5 tabular-nums truncate ${saldo >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500 dark:text-rose-400'}`;
+      document.getElementById('fin-card-saldo-previsto').textContent = `Prev: ${formatBRL((recDone + recPend) - (despDone + despPend))}`;
 
       const filtered = monthEntries
         .filter(e => matchesFinFilter(e, finFilter, todayISO))
@@ -1402,59 +1411,40 @@
         const isRec = entry.tipo === 'Recebido';
         const statusBadgeClass =
           entry.status === 'Recebido' || entry.status === 'Pago'
-            ? 'bg-emerald-500/15 text-emerald-700 dark:text-[#22C55E]'
+            ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
             : entry.status === 'Pago atrasado'
-              ? 'bg-amber-400/15 text-amber-700 dark:text-[#FACC15]'
+              ? 'bg-amber-400/10 text-amber-700 dark:text-amber-300'
               : entry.status === 'Atrasada'
-                ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
-                : 'bg-blue-500/15 text-[#3B82F6]';
+                ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
+                : 'bg-slate-500/10 text-slate-600 dark:text-slate-300';
 
         const card = document.createElement('div');
-        card.className = 'animate-item bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        card.className = 'animate-item bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-3 flex items-center justify-between gap-3';
 
         const dateMeta = isRec
-          ? `<span class="text-slate-400 tabular-nums">${formatDateBR(entry.date)}</span>`
-          : `<span class="text-slate-400 tabular-nums">Venc: ${formatDateBR(entry.dueDate || entry.date)}</span>${entry.paidDate ? `<span class="text-slate-400 tabular-nums">· Pago: ${formatDateBR(entry.paidDate)}</span>` : ''}`;
-
-        const actionControl = isRec
-          ? `<select class="fin-rec-status text-xs rounded-xl px-2.5 py-1.5 bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border cursor-pointer"><option value="A receber" ${entry.status === 'A receber' ? 'selected' : ''}>A receber</option><option value="Recebido" ${entry.status === 'Recebido' ? 'selected' : ''}>Recebido</option></select>`
-          : `<label class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400"><span>Pgto:</span><input type="date" value="${escapeHTML(entry.paidDate || '')}" class="fin-paid-date text-xs rounded-xl px-2 py-1 bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-slate-800 dark:text-slate-100 tabular-nums cursor-pointer" /></label>`;
+          ? `<span class="text-slate-400 tabular-nums">${formatShortDate(entry.date)}</span>`
+          : `<span class="text-slate-400 tabular-nums">Venc ${formatShortDate(entry.dueDate || entry.date)}</span>${entry.paidDate ? `<span class="text-slate-400 tabular-nums">· Pg ${formatShortDate(entry.paidDate)}</span>` : ''}`;
 
         card.innerHTML = `
           <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="font-semibold ${isRec ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'}">${entry.tipo}</span>
-              <span class="px-2 py-0.5 rounded-full font-semibold ${statusBadgeClass}">${escapeHTML(entry.status)}</span>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400 font-medium">${entry.tipo}</span>
+              <span class="px-1.5 py-0.5 rounded-md font-medium ${statusBadgeClass}">${escapeHTML(entry.status)}</span>
               ${dateMeta}
             </div>
-            <div class="text-sm font-semibold mt-0.5">${escapeHTML(entry.description)}</div>
-            ${entry.notes ? `<p class="text-xs text-slate-400">${escapeHTML(entry.notes)}</p>` : ''}
+            <div class="text-sm font-medium mt-0.5 truncate">${escapeHTML(entry.description)}</div>
+            ${entry.notes ? `<p class="text-[11px] text-slate-400 truncate">${escapeHTML(entry.notes)}</p>` : ''}
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <span class="text-sm font-bold tabular-nums ${isRec ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'}">${isRec ? '+' : '-'} ${formatBRL(entry.amount)}</span>
-            ${actionControl}
-            <button type="button" class="fin-delete p-1.5 text-slate-400 hover:text-rose-500 cursor-pointer" aria-label="Excluir lançamento">✕</button>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-sm font-semibold tabular-nums text-slate-800 dark:text-slate-100">${isRec ? '+' : '-'} ${formatBRL(entry.amount)}</span>
+            <button type="button" class="fin-edit px-2 py-1 rounded-lg bg-light-elevated dark:bg-dark-elevated text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-[#3B82F6] cursor-pointer">Editar</button>
+            <button type="button" class="fin-delete p-1 text-slate-400 hover:text-rose-500 cursor-pointer" aria-label="Excluir lançamento">✕</button>
           </div>`;
 
-        if (isRec) {
-          card.querySelector('.fin-rec-status').addEventListener('change', async (ev) => {
-            const target = finEntries.find(x => x.id === entry.id);
-            if (!target) return;
-            target.status = ev.target.value;
-            renderFinancas();
-            await saveDoc('financas', { entries: finEntries, reminders: finReminders });
-          });
-        } else {
-          card.querySelector('.fin-paid-date').addEventListener('change', async (ev) => {
-            const target = finEntries.find(x => x.id === entry.id);
-            if (!target) return;
-            target.paidDate = ev.target.value || '';
-            target.status = computeEntryStatus(target, getTodayISO());
-            renderFinancas();
-            await saveDoc('financas', { entries: finEntries, reminders: finReminders });
-            showToast(`Status atualizado: ${target.status}`, 'info');
-          });
-        }
+        card.querySelector('.fin-edit').addEventListener('click', () => {
+          const original = finEntries.find(x => x.id === entry.id) || entry;
+          openFinanceModal(original);
+        });
 
         card.querySelector('.fin-delete').addEventListener('click', async () => {
           finEntries = finEntries.filter(x => x.id !== entry.id);
@@ -1466,7 +1456,16 @@
       updateHeader();
     }
 
+    // Exportar unificado
+    document.getElementById('btn-open-export').addEventListener('click', () => {
+      modalExport.classList.remove('hidden');
+      modalExport.classList.add('flex');
+    });
+    const closeExport = () => { modalExport.classList.add('hidden'); modalExport.classList.remove('flex'); };
+    document.getElementById('btn-close-export').addEventListener('click', closeExport);
+
     function exportFinance(format) {
+      closeExport();
       const todayISO = getTodayISO();
       const rows = finEntries.filter(e => e.date?.startsWith(finMonth)).map(e => ({ ...e, status: computeEntryStatus(e, todayISO) }));
       if (!rows.length) return showToast('Sem lançamentos para exportar', 'warning');
