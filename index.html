@@ -391,12 +391,14 @@
             </button>
           </div>
 
-          <div class="pt-2.5 border-t border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5" role="group" aria-label="Filtrar lançamentos por status">
-              <button data-fin-filter="Todos" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer">Todos</button>
-              <button data-fin-filter="Pendentes" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer">Pendentes</button>
-              <button data-fin-filter="Concluídos" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer">Concluídos</button>
-            </div>
+          <div class="pt-2.5 border-t border-light-border dark:border-dark-border flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Filtrar lançamentos">
+            <button data-fin-filter="Todos" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">Todos</button>
+            <button data-fin-filter="Entradas" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">Entradas</button>
+            <button data-fin-filter="Saídas" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">Saídas</button>
+            <button data-fin-filter="A Pagar" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">A Pagar</button>
+            <button data-fin-filter="A Receber" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">A Receber</button>
+            <button data-fin-filter="Pagos" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">Pagos</button>
+            <button data-fin-filter="Atrasados" type="button" class="fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0">Atrasados</button>
           </div>
         </div>
 
@@ -407,7 +409,7 @@
               <span class="w-2 h-2 rounded-full bg-[#22C55E]"></span>
             </div>
             <div id="fin-card-recebidos-total" class="text-lg sm:text-xl font-bold mt-1.5 tabular-nums text-slate-800 dark:text-slate-100">R$ 0,00</div>
-            <p id="fin-card-recebidos-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Concluído: R$ 0,00 · Previsto: R$ 0,00</p>
+            <p id="fin-card-recebidos-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Recebido: R$ 0,00 · A receber: R$ 0,00</p>
           </div>
 
           <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 shadow-xs">
@@ -416,7 +418,7 @@
               <span class="w-2 h-2 rounded-full bg-rose-500"></span>
             </div>
             <div id="fin-card-despesas-total" class="text-lg sm:text-xl font-bold mt-1.5 tabular-nums text-slate-800 dark:text-slate-100">R$ 0,00</div>
-            <p id="fin-card-despesas-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Pago: R$ 0,00 · Programado/Pend.: R$ 0,00</p>
+            <p id="fin-card-despesas-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Pago: R$ 0,00 · A pagar/Atras.: R$ 0,00</p>
           </div>
 
           <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-4 shadow-xs">
@@ -612,23 +614,30 @@
             <input id="fin-valor-input" type="text" inputmode="decimal" required placeholder="0,00"
               class="w-full h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm tabular-nums outline-none" />
           </div>
-          <div>
+          <div id="fin-single-date-wrap" class="hidden">
             <label for="fin-data-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Data</label>
-            <input id="fin-data-input" type="date" required
+            <input id="fin-data-input" type="date"
+              class="w-full h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm tabular-nums outline-none" />
+          </div>
+          <div id="fin-due-date-wrap">
+            <label for="fin-due-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Data de vencimento</label>
+            <input id="fin-due-input" type="date"
               class="w-full h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm tabular-nums outline-none" />
           </div>
         </div>
 
-        <div>
-          <label for="fin-status-select" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Status</label>
-          <select id="fin-status-select"
+        <div id="fin-paid-date-wrap">
+          <label for="fin-paid-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Data de pagamento (opcional — atualize quando pagar)</label>
+          <input id="fin-paid-input" type="date"
+            class="w-full h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm tabular-nums outline-none" />
+        </div>
+
+        <div id="fin-received-status-wrap" class="hidden">
+          <label for="fin-received-select" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Status</label>
+          <select id="fin-received-select"
             class="w-full h-10 px-3 rounded-xl bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border focus:border-[#3B82F6] text-sm outline-none cursor-pointer">
-            <option value="Programado">Programado</option>
-            <option value="Em andamento">Em andamento</option>
-            <option value="Atrasada">Atrasada</option>
-            <option value="Pago">Pago</option>
+            <option value="A receber">A receber</option>
             <option value="Recebido">Recebido</option>
-            <option value="Pago atrasado">Pago atrasado</option>
           </select>
         </div>
 
@@ -821,8 +830,7 @@
       }
     ];
 
-    const FINANCE_STATUSES = ['Programado', 'Em andamento', 'Atrasada', 'Pago', 'Recebido', 'Pago atrasado'];
-    const PENDING_STATUS_SET = new Set(['Programado', 'Em andamento', 'Atrasada']);
+    const FIN_FILTERS = ['Todos', 'Entradas', 'Saídas', 'A Pagar', 'A Receber', 'Pagos', 'Atrasados'];
     const STORAGE_KEYS = {
       THEME: 'lista_mercado_theme_v1',
       ACTIVE_TAB: 'control_app_active_tab_v1',
@@ -877,6 +885,32 @@
       return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || '');
     };
 
+    function computeEntryStatus(entry, todayISO = getTodayISO()) {
+      if (entry.tipo === 'Recebido') {
+        return entry.status === 'Recebido' ? 'Recebido' : 'A receber';
+      }
+      const due = entry.dueDate || entry.date || '';
+      const paid = entry.paidDate || '';
+      if (paid) {
+        return due && paid > due ? 'Pago atrasado' : 'Pago';
+      }
+      if (due && todayISO > due) {
+        return 'Atrasada';
+      }
+      return 'A Pagar';
+    }
+
+    function normalizeEntry(raw) {
+      const tipo = raw.tipo === 'Recebido' ? 'Recebido' : 'Despesa';
+      const dueDate = raw.dueDate || raw.date || getTodayISO();
+      const paidDate = tipo === 'Despesa' ? (raw.paidDate || '') : '';
+      const date = tipo === 'Recebido' ? (raw.date || dueDate) : dueDate;
+      const status = tipo === 'Recebido'
+        ? (raw.status === 'Recebido' ? 'Recebido' : 'A receber')
+        : computeEntryStatus({ tipo, dueDate, paidDate });
+      return { ...raw, tipo, date, dueDate, paidDate, status };
+    }
+
     let toastTimer;
     function showToast(message, type = 'success') {
       const toast = document.getElementById('toast');
@@ -915,8 +949,8 @@
           getDoc(docRef('notas'))
         ]);
         items = Array.isArray(mkt.data()?.items) ? mkt.data().items : [];
-        finEntries = Array.isArray(fin.data()?.entries) ? fin.data().entries : [];
-        finReminders = Array.isArray(fin.data()?.reminders) ? fin.data().reminders : [];
+        finEntries = Array.isArray(fin.data()?.entries) ? fin.data().entries.map(normalizeEntry) : [];
+        finReminders = Array.isArray(fin.data()?.reminders) ? fin.data().reminders.map(normalizeEntry) : [];
 
         const rawT = tsk.data();
         const today = getTodayISO();
@@ -937,7 +971,6 @@
         showToast('Usando cache local', 'warning');
       }
 
-      // Consome share_target APÓS carregar notas existentes para evitar sobrescrita
       const params = new URLSearchParams(window.location.search);
       const sharedText = [params.get('title'), params.get('text'), params.get('url')].filter(Boolean).join('\n').trim();
       if (sharedText) {
@@ -1186,21 +1219,31 @@
 
     // FINANÇAS + LEMBRETES + EXPORTAÇÃO CSV / EXCEL
     const modalFinance = document.getElementById('modal-finance');
-    function setFinTipo(tipo) {
+    function syncFinanceFormFields(tipo) {
       document.getElementById('fin-tipo-input').value = tipo;
       const neutral = 'bg-light-elevated dark:bg-dark-elevated text-slate-700 dark:text-slate-200 border-light-border dark:border-dark-border';
       document.getElementById('btn-tipo-despesa').className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${tipo === 'Despesa' ? 'bg-rose-600 text-white border-rose-600' : neutral}`;
       document.getElementById('btn-tipo-recebido').className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${tipo === 'Recebido' ? 'bg-[#22C55E] text-white border-[#22C55E]' : neutral}`;
+
+      const isReceived = tipo === 'Recebido';
+      document.getElementById('fin-single-date-wrap').classList.toggle('hidden', !isReceived);
+      document.getElementById('fin-received-status-wrap').classList.toggle('hidden', !isReceived);
+      document.getElementById('fin-due-date-wrap').classList.toggle('hidden', isReceived);
+      document.getElementById('fin-paid-date-wrap').classList.toggle('hidden', isReceived);
     }
-    document.getElementById('btn-tipo-despesa').addEventListener('click', () => setFinTipo('Despesa'));
-    document.getElementById('btn-tipo-recebido').addEventListener('click', () => setFinTipo('Recebido'));
+    document.getElementById('btn-tipo-despesa').addEventListener('click', () => syncFinanceFormFields('Despesa'));
+    document.getElementById('btn-tipo-recebido').addEventListener('click', () => syncFinanceFormFields('Recebido'));
 
     document.getElementById('btn-add-entry-inline').addEventListener('click', () => {
       document.getElementById('finance-form').reset();
       document.getElementById('fin-include-checkbox').checked = true;
-      setFinTipo('Despesa');
+      document.getElementById('fin-received-select').value = 'A receber';
+      syncFinanceFormFields('Despesa');
       const today = getTodayISO();
-      document.getElementById('fin-data-input').value = today.startsWith(finMonth) ? today : `${finMonth}-01`;
+      const defaultDate = today.startsWith(finMonth) ? today : `${finMonth}-01`;
+      document.getElementById('fin-data-input').value = defaultDate;
+      document.getElementById('fin-due-input').value = defaultDate;
+      document.getElementById('fin-paid-input').value = '';
       modalFinance.classList.remove('hidden'); modalFinance.classList.add('flex');
     });
     const closeFinance = () => { modalFinance.classList.add('hidden'); modalFinance.classList.remove('flex'); };
@@ -1212,16 +1255,27 @@
       const tipo = document.getElementById('fin-tipo-input').value;
       const description = document.getElementById('fin-desc-input').value.trim();
       const amount = parseBRL(document.getElementById('fin-valor-input').value);
-      const date = document.getElementById('fin-data-input').value;
-      const status = document.getElementById('fin-status-select').value;
       const notes = document.getElementById('fin-obs-input').value.trim();
       const includeInList = document.getElementById('fin-include-checkbox').checked;
-      if (!description || !(amount > 0) || !date) return;
+      if (!description || !(amount > 0)) return;
 
-      const entry = { id: uid(), tipo, description, amount, date, status, notes };
+      let entry;
+      if (tipo === 'Recebido') {
+        const date = document.getElementById('fin-data-input').value;
+        if (!date) return;
+        const status = document.getElementById('fin-received-select').value === 'Recebido' ? 'Recebido' : 'A receber';
+        entry = normalizeEntry({ id: uid(), tipo, description, amount, date, dueDate: date, paidDate: '', status, notes });
+      } else {
+        const dueDate = document.getElementById('fin-due-input').value;
+        if (!dueDate) return;
+        const paidDate = document.getElementById('fin-paid-input').value || '';
+        entry = normalizeEntry({ id: uid(), tipo, description, amount, date: dueDate, dueDate, paidDate, notes });
+      }
+
       if (includeInList) {
         finEntries.push(entry);
-        finMonth = date.slice(0, 7);
+        finMonth = entry.date.slice(0, 7);
+        try { localStorage.setItem(STORAGE_KEYS.FIN_MONTH, finMonth); } catch (_) {}
       } else {
         finReminders.push(entry);
       }
@@ -1236,33 +1290,69 @@
       const dt = new Date(y, m - 1 + d, 1);
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
     };
-    document.getElementById('btn-prev-month').addEventListener('click', () => { finMonth = shiftMonth(finMonth, -1); renderFinancas(); });
-    document.getElementById('btn-next-month').addEventListener('click', () => { finMonth = shiftMonth(finMonth, 1); renderFinancas(); });
-    document.getElementById('btn-current-month').addEventListener('click', () => { finMonth = getCurrentYM(); renderFinancas(); });
-    document.querySelectorAll('.fin-filter-btn').forEach(b => b.addEventListener('click', () => { finFilter = b.dataset.finFilter; renderFinancas(); }));
+    document.getElementById('btn-prev-month').addEventListener('click', () => {
+      finMonth = shiftMonth(finMonth, -1);
+      try { localStorage.setItem(STORAGE_KEYS.FIN_MONTH, finMonth); } catch (_) {}
+      renderFinancas();
+    });
+    document.getElementById('btn-next-month').addEventListener('click', () => {
+      finMonth = shiftMonth(finMonth, 1);
+      try { localStorage.setItem(STORAGE_KEYS.FIN_MONTH, finMonth); } catch (_) {}
+      renderFinancas();
+    });
+    document.getElementById('btn-current-month').addEventListener('click', () => {
+      finMonth = getCurrentYM();
+      try { localStorage.setItem(STORAGE_KEYS.FIN_MONTH, finMonth); } catch (_) {}
+      renderFinancas();
+    });
+    document.querySelectorAll('.fin-filter-btn').forEach(b => b.addEventListener('click', () => {
+      finFilter = b.dataset.finFilter;
+      try { localStorage.setItem(STORAGE_KEYS.FIN_FILTER, finFilter); } catch (_) {}
+      renderFinancas();
+    }));
+
+    function matchesFinFilter(entry, filter, todayISO) {
+      const status = computeEntryStatus(entry, todayISO);
+      if (filter === 'Entradas') return entry.tipo === 'Recebido';
+      if (filter === 'Saídas') return entry.tipo === 'Despesa';
+      if (filter === 'A Pagar') return entry.tipo === 'Despesa' && status === 'A Pagar';
+      if (filter === 'A Receber') return entry.tipo === 'Recebido' && status === 'A receber';
+      if (filter === 'Pagos') return entry.tipo === 'Despesa' && (status === 'Pago' || status === 'Pago atrasado');
+      if (filter === 'Atrasados') return entry.tipo === 'Despesa' && status === 'Atrasada';
+      return true;
+    }
 
     function renderFinancas() {
+      const todayISO = getTodayISO();
       const [y, m] = finMonth.split('-').map(Number);
       document.getElementById('fin-month-label').textContent = new Date(y, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
       document.getElementById('fin-month-key').textContent = finMonth;
       document.querySelectorAll('.fin-filter-btn').forEach(b => {
         const active = b.dataset.finFilter === finFilter;
-        b.className = `fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${active ? 'bg-[#3B82F6] text-white border-[#3B82F6]' : 'bg-light-elevated dark:bg-dark-elevated text-slate-600 dark:text-slate-300 border-light-border dark:border-dark-border'}`;
+        b.className = `fin-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0 ${active ? 'bg-[#3B82F6] text-white border-[#3B82F6]' : 'bg-light-elevated dark:bg-dark-elevated text-slate-600 dark:text-slate-300 border-light-border dark:border-dark-border'}`;
       });
 
-      const monthEntries = finEntries.filter(e => e.date?.startsWith(finMonth));
+      const monthEntries = finEntries.filter(e => e.date?.startsWith(finMonth)).map(e => ({
+        ...e,
+        status: computeEntryStatus(e, todayISO)
+      }));
+
       let recDone = 0, recPend = 0, despDone = 0, despPend = 0;
       monthEntries.forEach(e => {
         const v = Number(e.amount) || 0;
-        const pend = PENDING_STATUS_SET.has(e.status);
-        if (e.tipo === 'Recebido') { if (pend) recPend += v; else recDone += v; }
-        else { if (pend) despPend += v; else despDone += v; }
+        if (e.tipo === 'Recebido') {
+          if (e.status === 'Recebido') recDone += v;
+          else recPend += v;
+        } else {
+          if (e.status === 'Pago' || e.status === 'Pago atrasado') despDone += v;
+          else despPend += v;
+        }
       });
 
       document.getElementById('fin-card-recebidos-total').textContent = formatBRL(recDone + recPend);
-      document.getElementById('fin-card-recebidos-detail').textContent = `Concluído: ${formatBRL(recDone)} · Previsto: ${formatBRL(recPend)}`;
+      document.getElementById('fin-card-recebidos-detail').textContent = `Recebido: ${formatBRL(recDone)} · A receber: ${formatBRL(recPend)}`;
       document.getElementById('fin-card-despesas-total').textContent = formatBRL(despDone + despPend);
-      document.getElementById('fin-card-despesas-detail').textContent = `Pago: ${formatBRL(despDone)} · Programado/Pend.: ${formatBRL(despPend)}`;
+      document.getElementById('fin-card-despesas-detail').textContent = `Pago: ${formatBRL(despDone)} · A pagar/Atras.: ${formatBRL(despPend)}`;
       const saldo = recDone - despDone;
       const saldoEl = document.getElementById('fin-card-saldo-realizado');
       saldoEl.textContent = formatBRL(saldo);
@@ -1277,9 +1367,11 @@
       finReminders.forEach(r => {
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-light-elevated dark:bg-dark-elevated text-xs';
-        row.innerHTML = `<div class="min-w-0"><span class="font-semibold">${escapeHTML(r.description)}</span> <span class="text-slate-400 tabular-nums">· ${formatDateBR(r.date)} · ${formatBRL(r.amount)}</span></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" class="px-2.5 py-1 rounded-lg bg-[#3B82F6] text-white font-semibold cursor-pointer">Lançar no mês</button><button type="button" class="px-2 py-1 text-rose-500 cursor-pointer">✕</button></div>`;
+        row.innerHTML = `<div class="min-w-0"><span class="font-semibold">${escapeHTML(r.description)}</span> <span class="text-slate-400 tabular-nums">· ${formatDateBR(r.dueDate || r.date)} · ${formatBRL(r.amount)}</span></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" class="px-2.5 py-1 rounded-lg bg-[#3B82F6] text-white font-semibold cursor-pointer">Lançar no mês</button><button type="button" class="px-2 py-1 text-rose-500 cursor-pointer">✕</button></div>`;
         row.querySelectorAll('button')[0].addEventListener('click', async () => {
-          finEntries.push({ ...r, id: uid(), date: `${finMonth}-${(r.date || '').slice(8, 10) || '01'}` });
+          const day = (r.dueDate || r.date || '').slice(8, 10) || '01';
+          const dueDate = `${finMonth}-${day}`;
+          finEntries.push(normalizeEntry({ ...r, id: uid(), date: dueDate, dueDate, paidDate: '' }));
           renderFinancas();
           await saveDoc('financas', { entries: finEntries, reminders: finReminders });
           showToast('Lançado no mês');
@@ -1292,36 +1384,100 @@
         remList.appendChild(row);
       });
 
-      const filtered = monthEntries.filter(e => finFilter === 'Pendentes' ? PENDING_STATUS_SET.has(e.status) : finFilter === 'Concluídos' ? !PENDING_STATUS_SET.has(e.status) : true);
+      const filtered = monthEntries
+        .filter(e => matchesFinFilter(e, finFilter, todayISO))
+        .sort((a, b) => {
+          const dateCmp = String(a.date || '').localeCompare(String(b.date || ''));
+          if (dateCmp !== 0) return dateCmp;
+          if (a.tipo === b.tipo) return 0;
+          return a.tipo === 'Recebido' ? -1 : 1;
+        });
+
       const listEl = document.getElementById('fin-entries-list');
       listEl.innerHTML = '';
       document.getElementById('fin-empty-state').classList.toggle('hidden', filtered.length > 0);
-      document.getElementById('fin-empty-desc').textContent = `Sem lançamentos em ${finMonth}.`;
+      document.getElementById('fin-empty-desc').textContent = `Sem lançamentos para "${finFilter}" em ${finMonth}.`;
 
       filtered.forEach(entry => {
         const isRec = entry.tipo === 'Recebido';
+        const statusBadgeClass =
+          entry.status === 'Recebido' || entry.status === 'Pago'
+            ? 'bg-emerald-500/15 text-emerald-700 dark:text-[#22C55E]'
+            : entry.status === 'Pago atrasado'
+              ? 'bg-amber-400/15 text-amber-700 dark:text-[#FACC15]'
+              : entry.status === 'Atrasada'
+                ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                : 'bg-blue-500/15 text-[#3B82F6]';
+
         const card = document.createElement('div');
         card.className = 'animate-item bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-        const opts = FINANCE_STATUSES.map(s => `<option value="${s}" ${s === entry.status ? 'selected' : ''}>${s}</option>`).join('');
-        card.innerHTML = `<div class="min-w-0 flex-1"><div class="flex items-center gap-2 text-xs"><span class="font-semibold ${isRec ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'}">${entry.tipo}</span><span class="text-slate-400 tabular-nums">${formatDateBR(entry.date)}</span></div><div class="text-sm font-semibold mt-0.5">${escapeHTML(entry.description)}</div>${entry.notes ? `<p class="text-xs text-slate-400">${escapeHTML(entry.notes)}</p>` : ''}</div><div class="flex items-center gap-2 shrink-0"><span class="text-sm font-bold tabular-nums ${isRec ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'}">${isRec ? '+' : '-'} ${formatBRL(entry.amount)}</span><select class="text-xs rounded-xl px-2 py-1.5 bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border cursor-pointer">${opts}</select><button type="button" class="p-1.5 text-slate-400 hover:text-rose-500 cursor-pointer">✕</button></div>`;
-        card.querySelector('select').addEventListener('change', async (ev) => { entry.status = ev.target.value; renderFinancas(); await saveDoc('financas', { entries: finEntries, reminders: finReminders }); });
-        card.querySelector('button').addEventListener('click', async () => { finEntries = finEntries.filter(x => x.id !== entry.id); renderFinancas(); await saveDoc('financas', { entries: finEntries, reminders: finReminders }); });
+
+        const dateMeta = isRec
+          ? `<span class="text-slate-400 tabular-nums">${formatDateBR(entry.date)}</span>`
+          : `<span class="text-slate-400 tabular-nums">Venc: ${formatDateBR(entry.dueDate || entry.date)}</span>${entry.paidDate ? `<span class="text-slate-400 tabular-nums">· Pago: ${formatDateBR(entry.paidDate)}</span>` : ''}`;
+
+        const actionControl = isRec
+          ? `<select class="fin-rec-status text-xs rounded-xl px-2.5 py-1.5 bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border cursor-pointer"><option value="A receber" ${entry.status === 'A receber' ? 'selected' : ''}>A receber</option><option value="Recebido" ${entry.status === 'Recebido' ? 'selected' : ''}>Recebido</option></select>`
+          : `<label class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400"><span>Pgto:</span><input type="date" value="${escapeHTML(entry.paidDate || '')}" class="fin-paid-date text-xs rounded-xl px-2 py-1 bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border text-slate-800 dark:text-slate-100 tabular-nums cursor-pointer" /></label>`;
+
+        card.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-semibold ${isRec ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'}">${entry.tipo}</span>
+              <span class="px-2 py-0.5 rounded-full font-semibold ${statusBadgeClass}">${escapeHTML(entry.status)}</span>
+              ${dateMeta}
+            </div>
+            <div class="text-sm font-semibold mt-0.5">${escapeHTML(entry.description)}</div>
+            ${entry.notes ? `<p class="text-xs text-slate-400">${escapeHTML(entry.notes)}</p>` : ''}
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span class="text-sm font-bold tabular-nums ${isRec ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-rose-600 dark:text-rose-400'}">${isRec ? '+' : '-'} ${formatBRL(entry.amount)}</span>
+            ${actionControl}
+            <button type="button" class="fin-delete p-1.5 text-slate-400 hover:text-rose-500 cursor-pointer" aria-label="Excluir lançamento">✕</button>
+          </div>`;
+
+        if (isRec) {
+          card.querySelector('.fin-rec-status').addEventListener('change', async (ev) => {
+            const target = finEntries.find(x => x.id === entry.id);
+            if (!target) return;
+            target.status = ev.target.value;
+            renderFinancas();
+            await saveDoc('financas', { entries: finEntries, reminders: finReminders });
+          });
+        } else {
+          card.querySelector('.fin-paid-date').addEventListener('change', async (ev) => {
+            const target = finEntries.find(x => x.id === entry.id);
+            if (!target) return;
+            target.paidDate = ev.target.value || '';
+            target.status = computeEntryStatus(target, getTodayISO());
+            renderFinancas();
+            await saveDoc('financas', { entries: finEntries, reminders: finReminders });
+            showToast(`Status atualizado: ${target.status}`, 'info');
+          });
+        }
+
+        card.querySelector('.fin-delete').addEventListener('click', async () => {
+          finEntries = finEntries.filter(x => x.id !== entry.id);
+          renderFinancas();
+          await saveDoc('financas', { entries: finEntries, reminders: finReminders });
+        });
         listEl.appendChild(card);
       });
       updateHeader();
     }
 
     function exportFinance(format) {
-      const rows = finEntries.filter(e => e.date?.startsWith(finMonth));
+      const todayISO = getTodayISO();
+      const rows = finEntries.filter(e => e.date?.startsWith(finMonth)).map(e => ({ ...e, status: computeEntryStatus(e, todayISO) }));
       if (!rows.length) return showToast('Sem lançamentos para exportar', 'warning');
-      const headers = ['Descrição', 'Tipo', 'Status', 'Valor', 'Data', 'Observação'];
+      const headers = ['Descrição', 'Tipo', 'Status', 'Valor', 'Vencimento/Data', 'Data Pagamento', 'Observação'];
       if (format === 'xls') {
-        const html = `<table><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(e => `<tr><td>${escapeHTML(e.description)}</td><td>${e.tipo}</td><td>${e.status}</td><td>${Number(e.amount).toFixed(2).replace('.', ',')}</td><td>${e.date}</td><td>${escapeHTML(e.notes || '')}</td></tr>`).join('')}</table>`;
+        const html = `<table><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(e => `<tr><td>${escapeHTML(e.description)}</td><td>${e.tipo}</td><td>${e.status}</td><td>${Number(e.amount).toFixed(2).replace('.', ',')}</td><td>${e.dueDate || e.date}</td><td>${e.paidDate || ''}</td><td>${escapeHTML(e.notes || '')}</td></tr>`).join('')}</table>`;
         triggerDownload(new Blob([`\uFEFF${html}`], { type: 'application/vnd.ms-excel;charset=utf-8;' }), `financas-${finMonth}.xls`);
       } else {
         const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
         const lines = [headers.map(esc).join(';')];
-        rows.forEach(e => lines.push([e.description, e.tipo, e.status, Number(e.amount).toFixed(2).replace('.', ','), e.date, e.notes || ''].map(esc).join(';')));
+        rows.forEach(e => lines.push([e.description, e.tipo, e.status, Number(e.amount).toFixed(2).replace('.', ','), e.dueDate || e.date, e.paidDate || '', e.notes || ''].map(esc).join(';')));
         triggerDownload(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }), `financas-${finMonth}.csv`);
       }
       showToast(`Exportado financas-${finMonth}.${format}`);
@@ -1420,7 +1576,7 @@
       const savedMonth = localStorage.getItem(STORAGE_KEYS.FIN_MONTH);
       if (savedMonth && /^\d{4}-\d{2}$/.test(savedMonth)) finMonth = savedMonth;
       const savedFilter = localStorage.getItem(STORAGE_KEYS.FIN_FILTER);
-      if (savedFilter && ['Todos', 'Pendentes', 'Concluídos'].includes(savedFilter)) finFilter = savedFilter;
+      if (savedFilter && FIN_FILTERS.includes(savedFilter)) finFilter = savedFilter;
       const savedTab = localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB);
       if (savedTab) activeTab = savedTab;
     } catch (_) {}
